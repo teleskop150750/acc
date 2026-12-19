@@ -1,10 +1,10 @@
-version: '3'
+version: "3"
 
 vars:
   VP: vp
   PYTHON: python3
   VENV: .venv
-  AUDIO_PYTHON: '{{.VENV}}/bin/python'
+  AUDIO_PYTHON: "{{.VENV}}/bin/python"
 
 tasks:
   default:
@@ -16,27 +16,47 @@ tasks:
   install:
     desc: Установить зависимости приложения
     cmds:
-      - '{{.VP}} install'
+      - "{{.VP}} install"
 
   dev:
     desc: Запустить сервер разработки
     cmds:
-      - '{{.VP}} run dev'
+      - "{{.VP}} run dev"
 
   build:
     desc: Проверить TypeScript и собрать приложение
     cmds:
-      - '{{.VP}} run build'
+      - "{{.VP}} run build"
 
   preview:
     desc: Просмотреть production-сборку
     cmds:
-      - '{{.VP}} run preview'
+      - "{{.VP}} run preview"
 
   test:
     desc: Запустить тесты
     cmds:
-      - '{{.VP}} run test'
+      - "{{.VP}} run test"
+
+  check:
+    desc: Проверить форматирование, код и типы
+    cmds:
+      - "{{.VP}} run check"
+
+  lint:
+    desc: Проверить код линтером
+    cmds:
+      - "{{.VP}} run lint"
+
+  fmt:
+    desc: Отформатировать файлы
+    cmds:
+      - "{{.VP}} run fmt"
+
+  list:
+    desc: Показать установленные зависимости
+    cmds:
+      - "{{.VP}} list"
 
   audio-setup:
     desc: Подготовить окружение для генерации аудио

@@ -7,6 +7,10 @@
     "dev": "vp dev --host 0.0.0.0",
     "build": "tsc -b && vp build",
     "preview": "vp preview --host 0.0.0.0",
+    "check": "vp check",
+    "lint": "vp lint",
+    "fmt": "vp fmt",
+    "list": "corepack pnpm list",
     "test": "vp test run"
   },
   "dependencies": {

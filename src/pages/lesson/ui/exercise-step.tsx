@@ -1,10 +1,13 @@
+import { MatchExercise } from "./match-exercise";
+import { PictureExercise } from "./picture-exercise";
+import { ChoiceExercise } from "./choice-exercise";
+import { SpeakExercise } from "./speak-exercise";
+import { RepeatExercise } from "./repeat-exercise";
 import { useEffect, useState } from "react";
 import { Button } from "@ui-sdk/react/button";
 import { Check, ChevronRight, CircleHelp, Pause, Volume2 } from "lucide-react";
 import { play } from "@/shared/lib/audio";
 import type { Lesson, Step } from "@/entities/lesson";
-
-const pictures: Record<string, string> = { Чашка: "☕", Дом: "🏠", Солнце: "☀️", Цветы: "🌷" };
 
 export function ExerciseStep({
   step,
@@ -19,7 +22,6 @@ export function ExerciseStep({
 }) {
   const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
   const [hint, setHint] = useState(false);
-  const [selectedNumber, setSelectedNumber] = useState(false);
   const isQuiz = ["choice", "picture", "match"].includes(step.kind);
   useEffect(() => {
     play(
@@ -37,12 +39,6 @@ export function ExerciseStep({
     setHint(true);
     play("Подсказка: выберите правильный ответ.");
   }
-  const date = new Intl.DateTimeFormat("ru-RU", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(new Date());
-  const weekday = new Intl.DateTimeFormat("ru-RU", { weekday: "long" }).format(new Date());
   return (
     <section className="exercise-card">
       <div className="instruction-row">
@@ -58,107 +54,11 @@ export function ExerciseStep({
         </Button>
       </div>
       <h1 className="instruction">{step.instruction}</h1>
-      {step.kind === "repeat" && (
-        <div className="word-panel">
-          <span className="word-caption">ПОСЛУШАЙТЕ И ПОВТОРИТЕ</span>
-          <div className="big-word">{step.display}</div>
-          <Button className="sound-button" onClick={() => play(step.display)}>
-            <Volume2 size={23} /> Послушать слово
-          </Button>
-        </div>
-      )}
-      {step.kind === "speak" && (
-        <div className="word-panel">
-          <span className="word-caption">СКАЖИТЕ ВСЛУХ</span>
-          <div className="big-word">
-            {lesson.id === "today" && step.display === "Сегодня"
-              ? date
-              : lesson.id === "today" && step.display === "День недели"
-                ? weekday
-                : step.display}
-          </div>
-          <p className="panel-note">Можно повторить столько раз, сколько нужно.</p>
-        </div>
-      )}
-      {step.kind === "choice" && (
-        <>
-          <div className="sentence">
-            <span>{step.display}</span>
-            <Button
-              className="icon-sound"
-              onClick={() => play(step.display)}
-              aria-label="Прослушать предложение"
-            >
-              <Volume2 size={23} />
-            </Button>
-          </div>
-          <div className="options">
-            {step.options?.map((option) => (
-              <Button
-                key={option}
-                className={`option ${hint && option === step.answer ? "hinted" : ""}`}
-                onClick={() => answer(option)}
-              >
-                {option}
-              </Button>
-            ))}
-          </div>
-        </>
-      )}
-      {step.kind === "picture" && (
-        <>
-          <div className="picture-prompt">
-            <Button className="sound-button" onClick={() => play(step.display)}>
-              <Volume2 size={23} /> Послушать слово
-            </Button>
-            <p>Найдите картинку</p>
-          </div>
-          <div className="options pictures">
-            {step.options?.map((option) => (
-              <Button
-                key={option}
-                aria-label={option}
-                className={`option picture-option ${hint && option === step.answer ? "hinted" : ""}`}
-                onClick={() => answer(option)}
-              >
-                <span aria-hidden="true">{pictures[option]}</span>
-                <small>{option}</small>
-              </Button>
-            ))}
-          </div>
-        </>
-      )}
-      {step.kind === "match" && (
-        <>
-          <p className="match-instruction">
-            {selectedNumber ? "Теперь выберите группу кружков" : "Сначала нажмите на цифру"}
-          </p>
-          <Button
-            className={`number-button ${selectedNumber ? "number-selected" : ""}`}
-            onClick={() => {
-              setSelectedNumber(true);
-              play("Теперь выберите кружки.");
-            }}
-          >
-            {step.display}
-          </Button>
-          <div className="options circle-options">
-            {step.options?.map((option) => (
-              <Button
-                key={option}
-                disabled={!selectedNumber}
-                aria-label={`${option} кружков`}
-                className={`option circles ${hint && option === step.answer ? "hinted" : ""}`}
-                onClick={() => answer(option)}
-              >
-                {Array.from({ length: Number(option) }, (_, i) => (
-                  <span key={i} />
-                ))}
-              </Button>
-            ))}
-          </div>
-        </>
-      )}
+      {step.kind === "repeat" && <RepeatExercise step={step} />}
+      {step.kind === "speak" && <SpeakExercise step={step} lesson={lesson} />}
+      {step.kind === "choice" && <ChoiceExercise step={step} hint={hint} answer={answer} />}
+      {step.kind === "picture" && <PictureExercise step={step} hint={hint} answer={answer} />}
+      {step.kind === "match" && <MatchExercise step={step} hint={hint} answer={answer} />}
       {isQuiz && (
         <div className="feedback-area" aria-live="polite">
           {feedback === "correct" ? (

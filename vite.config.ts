@@ -6,6 +6,15 @@ import { VitePWA } from "vite-plugin-pwa";
 import { fileURLToPath } from "node:url";
 
 export default defineConfig({
+  fmt: {
+    ignorePatterns: [".agents/**", "src/app/route-tree.gen.ts", "lessons/**"],
+    sortPackageJson: false,
+  },
+  lint: {
+    ignorePatterns: [".agents/**", "src/app/route-tree.gen.ts"],
+    categories: { correctness: "error" },
+    options: { typeAware: true, typeCheck: true },
+  },
   plugins: lazyPlugins(() => [
     tailwindcss(),
     TanStackRouterVite({
