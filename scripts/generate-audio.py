@@ -3,13 +3,14 @@ import hashlib
 import json
 from pathlib import Path
 import tempfile
+import sys
 
 import edge_tts
 
 root = Path(__file__).resolve().parent.parent
 voice = 'ru-RU-SvetlanaNeural'
 rate = '-20%'
-lessons = json.loads((root / 'src/entities/lesson/model/lessons.json').read_text(encoding='utf-8'))
+lessons = json.load(sys.stdin)
 texts = {'Верно! Отлично.', 'Попробуйте ещё раз.', 'Подсказка: выберите правильный ответ.', 'Выберите цифру.', 'Теперь выберите кружки.'}
 for lesson in lessons:
     for step in lesson['steps']:

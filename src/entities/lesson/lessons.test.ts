@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { existsSync, statSync } from "node:fs";
-import lessons from "./model/lessons.json";
+import { lessons } from "./model/lessons";
 import audio from "../../shared/lib/audio/audio-files.json";
 
 describe("материалы занятий", () => {

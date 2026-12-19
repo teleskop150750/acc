@@ -1,4 +1,4 @@
-import lessonsData from "./lessons.json";
+export { lessons } from "./lessons";
 
 export type Step = {
   kind: string;
@@ -14,7 +14,6 @@ export type Lesson = {
   description: string;
   tag: string;
   color: string;
+  icon: "calendar" | "calendarDays" | "speech" | "book" | "text" | "image" | "numbers";
   steps: Step[];
 };
-
-export const lessons: Lesson[] = lessonsData;

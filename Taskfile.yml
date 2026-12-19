@@ -72,4 +72,4 @@ tasks:
   audio:
     desc: Пересоздать аудиофайлы занятий
     cmds:
-      - '"{{.AUDIO_PYTHON}}" scripts/generate-audio.py'
+      - 'node scripts/export-lessons.mjs | "{{.AUDIO_PYTHON}}" scripts/generate-audio.py'

@@ -1,8 +1,27 @@
 import lessonCard from "./lesson-card.module.css";
 import { Link } from "@tanstack/react-router";
-import { ArrowRightIcon } from "lucide-react";
+import {
+  ArrowRightIcon,
+  BookOpenIcon,
+  CalendarDaysIcon,
+  CalendarIcon,
+  ImageIcon,
+  ListOrderedIcon,
+  MessageCircleIcon,
+  TextIcon,
+} from "lucide-react";
 import type { Lesson } from "#src/entities/lesson";
 import type { Progress } from "#src/entities/progress";
+
+const lessonIcons = {
+  calendar: <CalendarIcon size={22} />,
+  calendarDays: <CalendarDaysIcon size={22} />,
+  speech: <MessageCircleIcon size={22} />,
+  book: <BookOpenIcon size={22} />,
+  text: <TextIcon size={22} />,
+  image: <ImageIcon size={22} />,
+  numbers: <ListOrderedIcon size={22} />,
+} satisfies Record<Lesson["icon"], React.ReactNode>;
 
 export function LessonCard({
   lesson,
@@ -22,20 +41,8 @@ export function LessonCard({
     >
       <div className={lessonCard.top}>
         <span className={lessonCard.number}>{String(i + 1).padStart(2, "0")}</span>
-        <span className={lessonCard.icon}>
-          {i === 0
-            ? "✳"
-            : i === 1
-              ? "☼"
-              : i === 2
-                ? "❋"
-                : i === 3
-                  ? "Aa"
-                  : i === 4
-                    ? "✎"
-                    : i === 5
-                      ? "◒"
-                      : "●"}
+        <span className={lessonCard.icon} aria-hidden="true">
+          {lessonIcons[lesson.icon]}
         </span>
       </div>
       <span className={lessonCard.tag}>{lesson.tag}</span>
