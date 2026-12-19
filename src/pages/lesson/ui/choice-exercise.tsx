@@ -2,7 +2,7 @@ import exerciseShared from "./exercise-shared.module.css";
 import choiceExercise from "./choice-exercise.module.css";
 import type { Step } from "#src/entities/lesson";
 import { Button } from "@ui-sdk/react/button";
-import { play } from "#src/shared/lib/audio";
+import { phrase, play } from "#src/shared/lib/audio";
 import { Volume2Icon } from "lucide-react";
 
 export function ChoiceExercise({
@@ -10,14 +10,14 @@ export function ChoiceExercise({
   hint,
   answer,
 }: {
-  step: Step;
+  step: Exclude<Step, { kind: "match" }>;
   hint: boolean;
   answer: (value: string) => void;
 }) {
   return (
     <>
       <div className={choiceExercise.sentence}>
-        <span>{step.display}</span>
+        <span>{phrase(step.display)}</span>
         <Button
           className={choiceExercise.iconSound}
           onClick={() => play(step.display)}
@@ -33,7 +33,7 @@ export function ChoiceExercise({
             className={`${exerciseShared.option} ${hint && option === step.answer ? exerciseShared["option--hinted"] : ""}`}
             onClick={() => answer(option)}
           >
-            {option}
+            {phrase(option)}
           </Button>
         ))}
       </div>

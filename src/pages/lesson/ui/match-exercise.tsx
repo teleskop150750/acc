@@ -24,7 +24,7 @@ export function MatchExercise({
         className={`${matchExercise.numberButton} ${selectedNumber ? matchExercise["numberButton--selected"] : ""}`}
         onClick={() => {
           setSelectedNumber(true);
-          play("Теперь выберите кружки.");
+          play("instruction.choose_circles");
         }}
       >
         {step.display}

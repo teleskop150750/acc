@@ -1,7 +1,14 @@
+import { phrase } from "#src/shared/lib/audio";
 import exerciseShared from "./exercise-shared.module.css";
 import type { Lesson, Step } from "#src/entities/lesson";
 
-export function SpeakExercise({ step, lesson }: { step: Step; lesson: Lesson }) {
+export function SpeakExercise({
+  step,
+  lesson,
+}: {
+  step: Exclude<Step, { kind: "match" }>;
+  lesson: Lesson;
+}) {
   const date = new Intl.DateTimeFormat("ru-RU", {
     day: "numeric",
     month: "long",
@@ -12,11 +19,11 @@ export function SpeakExercise({ step, lesson }: { step: Step; lesson: Lesson }) 
     <div className={exerciseShared.wordPanel}>
       <span className={exerciseShared.wordCaption}>СКАЖИТЕ ВСЛУХ</span>
       <div className={exerciseShared.bigWord}>
-        {lesson.id === "today" && step.display === "Сегодня"
+        {lesson.id === "today" && step.display === "display.today"
           ? date
-          : lesson.id === "today" && step.display === "День недели"
+          : lesson.id === "today" && step.display === "display.weekday"
             ? weekday
-            : step.display}
+            : phrase(step.display)}
       </div>
       <p className={exerciseShared.panelNote}>Можно повторить столько раз, сколько нужно.</p>
     </div>

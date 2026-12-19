@@ -1,13 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@ui-sdk/react/button";
-import {
-  CheckIcon,
-  ChevronRightIcon,
-  CircleHelpIcon,
-  PauseIcon,
-  Volume2Icon,
-} from "lucide-react";
-import { play } from "#src/shared/lib/audio";
+import { CheckIcon, ChevronRightIcon, CircleHelpIcon, PauseIcon, Volume2Icon } from "lucide-react";
+import { phrase, play, type PhraseKey } from "#src/shared/lib/audio";
 import type { Lesson, Step } from "#src/entities/lesson";
 import exerciseStep from "./exercise-step.module.css";
 import { MatchExercise } from "./match-exercise";
@@ -26,7 +20,7 @@ function StepLabel({ children }: { children: ReactNode }) {
   return <span className={exerciseStep.stepLabel}>{children}</span>;
 }
 
-function ListenButton({ instruction }: { instruction: string }) {
+function ListenButton({ instruction }: { instruction: PhraseKey }) {
   return (
     <Button className={exerciseStep.listenButton} onClick={() => play(instruction)}>
       <Volume2Icon size={19} /> Инструкция
@@ -45,7 +39,7 @@ function Feedback({ state, onShowHint }: { state: FeedbackState; onShowHint: () 
         <p
           className={`${exerciseStep.feedbackMessage} ${exerciseStep["feedbackMessage--correct"]}`}
         >
-          <CheckIcon size={20} /> Верно! Отлично.
+          <CheckIcon size={20} /> {phrase("feedback.correct")}
         </p>
       ) : state === "wrong" ? (
         <p className={`${exerciseStep.feedbackMessage} ${exerciseStep["feedbackMessage--wrong"]}`}>
@@ -113,12 +107,12 @@ function ExerciseStepRoot({
     if (feedback === "correct") return;
     const correct = value === step.answer;
     setFeedback(correct ? "correct" : "wrong");
-    play(correct ? "Верно! Отлично." : "Попробуйте ещё раз.");
+    play(correct ? "feedback.correct" : "feedback.try_again");
   }
 
   function showHint() {
     setHint(true);
-    play("Подсказка: выберите правильный ответ.");
+    play("feedback.hint");
   }
 
   return (
@@ -133,7 +127,7 @@ function ExerciseStepRoot({
         </ExerciseStep.StepLabel>
         <ExerciseStep.ListenButton instruction={step.instruction} />
       </ExerciseStep.Header>
-      <ExerciseStep.Instruction>{step.instruction}</ExerciseStep.Instruction>
+      <ExerciseStep.Instruction>{phrase(step.instruction)}</ExerciseStep.Instruction>
       {step.kind === "repeat" && <RepeatExercise step={step} />}
       {step.kind === "speak" && <SpeakExercise step={step} lesson={lesson} />}
       {step.kind === "choice" && <ChoiceExercise step={step} hint={hint} answer={answer} />}

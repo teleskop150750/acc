@@ -1,12 +1,12 @@
-import audioFiles from "./audio-files.json";
+import { phrases, type PhraseKey } from "./phrases";
 
-const sounds: Record<string, string> = audioFiles;
 let playing: HTMLAudioElement | undefined;
 
-export function play(text: string, onEnded?: () => void) {
+export function play(key: PhraseKey, onEnded?: () => void) {
   playing?.pause();
-  if (!sounds[text]) return;
-  playing = new Audio(`${import.meta.env.BASE_URL}audio/${sounds[text]}`);
+  const file = phrases[key].audio;
+  if (!file) return;
+  playing = new Audio(`${import.meta.env.BASE_URL}audio/${file}`);
   if (onEnded) playing.onended = onEnded;
   playing.play().catch(() => {});
 }

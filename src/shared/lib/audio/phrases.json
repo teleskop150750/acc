@@ -1,0 +1,226 @@
+{
+  "instruction.count_down": {
+    "text": "А теперь посчитайте от десяти до одного.",
+    "audio": "8f20bb84c7d5d850.mp3"
+  },
+  "sentence.theatre": {
+    "text": "В театре сегодня ...",
+    "audio": "d0d19ff84fafb63b.mp3"
+  },
+  "feedback.correct": {
+    "text": "Верно! Отлично.",
+    "audio": "04cac1680373d2ae.mp3"
+  },
+  "word.water": {
+    "text": "Вода",
+    "audio": "6cde33c7ddeb08cf.mp3"
+  },
+  "sentence.volga": {
+    "text": "Волга — великая русская ...",
+    "audio": "f1f60c40c6927a14.mp3"
+  },
+  "weekday.sunday": {
+    "text": "Воскресенье",
+    "audio": "f4276ba423beec6e.mp3"
+  },
+  "weekday.tuesday": {
+    "text": "Вторник",
+    "audio": "cdfa593d6e61b902.mp3"
+  },
+  "instruction.choose_word": {
+    "text": "Выберите подходящее слово.",
+    "audio": "fbf683091a7f478e.mp3"
+  },
+  "instruction.match_number": {
+    "text": "Выберите цифру, а затем столько же кружков.",
+    "audio": "3de393e1b0ab4fb5.mp3"
+  },
+  "instruction.choose_number": {
+    "text": "Выберите цифру.",
+    "audio": "c2c877f0f6e77230.mp3"
+  },
+  "phrase.good_morning": {
+    "text": "Доброе утро",
+    "audio": "607decee1e0350c6.mp3"
+  },
+  "word.house": {
+    "text": "Дом",
+    "audio": "318bc00c150798bf.mp3"
+  },
+  "word.mother": {
+    "text": "Мама",
+    "audio": "c23c363d01c810c2.mp3"
+  },
+  "sentence.envelope": {
+    "text": "На конверт наклеена ...",
+    "audio": "5a259a05b8a61ef0.mp3"
+  },
+  "phrase.cup_on_table": {
+    "text": "На столе чашка",
+    "audio": "f756d3097ff7538e.mp3"
+  },
+  "sentence.sun_outside": {
+    "text": "На улице светит яркое ...",
+    "audio": "ecd0f862ad5837e9.mp3"
+  },
+  "instruction.name_weekday": {
+    "text": "Назовите день недели.",
+    "audio": "bfc68a95162541c7.mp3"
+  },
+  "word.window": {
+    "text": "Окно",
+    "audio": "9521194df6637753.mp3"
+  },
+  "feedback.hint": {
+    "text": "Подсказка: выберите правильный ответ.",
+    "audio": "edb1e56b12ff4b40.mp3"
+  },
+  "weekday.monday": {
+    "text": "Понедельник",
+    "audio": "a59b45a7982739c8.mp3"
+  },
+  "feedback.try_again": {
+    "text": "Попробуйте ещё раз.",
+    "audio": "e86cbb7b35ee4924.mp3"
+  },
+  "instruction.choose_picture": {
+    "text": "Послушайте и выберите картинку.",
+    "audio": "08807a11b17ce9ba.mp3"
+  },
+  "instruction.listen_repeat": {
+    "text": "Послушайте и повторите.",
+    "audio": "6cd836e6dfe37001.mp3"
+  },
+  "instruction.name_date": {
+    "text": "Посмотрите на дату. Назовите сегодняшний день, месяц и год.",
+    "audio": "c6d494c8acf290be.mp3"
+  },
+  "instruction.name_time": {
+    "text": "Посмотрите на часы. Скажите, который сейчас час.",
+    "audio": "4e3f06abf19ffcbd.mp3"
+  },
+  "instruction.count_up": {
+    "text": "Посчитайте вслух от одного до десяти. Не торопитесь.",
+    "audio": "9ab75fea19e5d97d.mp3"
+  },
+  "instruction.read_aloud": {
+    "text": "Прочитайте вслух. Можно сначала послушать.",
+    "audio": "009a11f20d82178f.mp3"
+  },
+  "weekday.friday": {
+    "text": "Пятница",
+    "audio": "abbd2e863ec8681e.mp3"
+  },
+  "phrase.good_weather": {
+    "text": "Сегодня хорошая погода",
+    "audio": "c134dac9425aa5b8.mp3"
+  },
+  "word.sun": {
+    "text": "Солнце",
+    "audio": "64770da11f69d08b.mp3"
+  },
+  "phrase.thank_you": {
+    "text": "Спасибо большое",
+    "audio": "5752f5bccf464558.mp3"
+  },
+  "weekday.wednesday": {
+    "text": "Среда",
+    "audio": "d606a9df2b845e73.mp3"
+  },
+  "weekday.saturday": {
+    "text": "Суббота",
+    "audio": "ddb0ee8e5b9a194f.mp3"
+  },
+  "instruction.choose_circles": {
+    "text": "Теперь выберите кружки.",
+    "audio": "0c7aec3d170f8eb8.mp3"
+  },
+  "sentence.girl_hair": {
+    "text": "У девочки густые длинные ...",
+    "audio": "cb538f15aef7caf8.mp3"
+  },
+  "word.flowers": {
+    "text": "Цветы",
+    "audio": "1268bf8d7d9c228b.mp3"
+  },
+  "word.cup": {
+    "text": "Чашка",
+    "audio": "87971b604b13b53e.mp3"
+  },
+  "weekday.thursday": {
+    "text": "Четверг",
+    "audio": "12be87c843a82d3d.mp3"
+  },
+  "sentence.porridge": {
+    "text": "Я люблю манную ...",
+    "audio": "5014fafbb554e40d.mp3"
+  },
+  "sentence.jazz": {
+    "text": "Я слушаю джазовую ...",
+    "audio": "f2d9c261f8406d49.mp3"
+  },
+  "phrase.want_water": {
+    "text": "Я хочу пить",
+    "audio": "b2567fe04682b8a0.mp3"
+  },
+  "answer.hair": {
+    "text": "волосы",
+    "audio": "38efc31fec585ffd.mp3"
+  },
+  "answer.porridge": {
+    "text": "каша",
+    "audio": "dc5730215798dba2.mp3"
+  },
+  "answer.porridge_accusative": {
+    "text": "кашу",
+    "audio": "84051fcd439961f5.mp3"
+  },
+  "answer.stamp": {
+    "text": "марка",
+    "audio": "1f35af175133af12.mp3"
+  },
+  "answer.stamp_accusative": {
+    "text": "марку",
+    "audio": "a16759603bedbee7.mp3"
+  },
+  "answer.music": {
+    "text": "музыка",
+    "audio": "0b20a7592413afd7.mp3"
+  },
+  "answer.music_accusative": {
+    "text": "музыку",
+    "audio": "92f86adaab58cb13.mp3"
+  },
+  "answer.premiere": {
+    "text": "премьера",
+    "audio": "105fb2b96efbd47e.mp3"
+  },
+  "answer.river": {
+    "text": "река",
+    "audio": "e5fc279ec2002cd8.mp3"
+  },
+  "answer.sun": {
+    "text": "солнце",
+    "audio": "0b4c39822aabe575.mp3"
+  },
+  "display.today": {
+    "text": "Сегодня",
+    "audio": null
+  },
+  "display.weekday": {
+    "text": "День недели",
+    "audio": null
+  },
+  "display.time": {
+    "text": "Время",
+    "audio": null
+  },
+  "display.count_up": {
+    "text": "1 · 2 · 3 · 4 · 5 · 6 · 7 · 8 · 9 · 10",
+    "audio": null
+  },
+  "display.count_down": {
+    "text": "10 · 9 · 8 · 7 · 6 · 5 · 4 · 3 · 2 · 1",
+    "audio": null
+  }
+}
