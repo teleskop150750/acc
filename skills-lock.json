@@ -1,10 +1,26 @@
 {
   "skills": {
+    "feature-sliced-design": {
+      "commit": "0707f9e409bffaec0a1e8ae7ed7e629b03b981c0",
+      "computedHash": "1e0cac31c1e579545f055b6585ada1a3d75ee5ed91052addc6e9a49ec63d674b",
+      "installMode": "copy",
+      "skillPath": "feature-sliced-design/SKILL.md",
+      "source": "feature-sliced/skills",
+      "sourceType": "github"
+    },
     "modern-web-guidance": {
       "commit": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
       "computedHash": "cea4e1fd92b904de76fde0c8509b57ee371872d132aedcf67ba343579371d5f9",
       "skillPath": "skills/modern-web-guidance/SKILL.md",
       "source": "GoogleChrome/modern-web-guidance",
+      "sourceType": "github"
+    },
+    "tailwindcss": {
+      "commit": "ffa1f904012f48f5bdf34ebb692daa09c778d47f",
+      "computedHash": "a7ad5b9be2a266f7f7c972bdc1d167c82088b1e11b64127ebe3037f0597d25c3",
+      "installMode": "copy",
+      "skillPath": "skills/tailwindcss/SKILL.md",
+      "source": "hairyf/skills",
       "sourceType": "github"
     },
     "tanstack-router": {
