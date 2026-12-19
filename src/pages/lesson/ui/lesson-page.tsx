@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate, useParams } from "@tanstack/react-router";
 import { Button } from "@ui-sdk/react/button";
 import {
   ArrowLeft,
@@ -14,7 +14,8 @@ import { lessons, type Lesson } from "@/entities/lesson";
 import { readProgress, saveProgress } from "@/entities/progress";
 import { ExerciseStep } from "./exercise-step";
 
-export function LessonPage({ lessonId }: { lessonId: string }) {
+export function LessonPage() {
+  const { lessonId } = useParams({ from: "/lesson/$lessonId" });
   const lesson = lessons.find((item) => item.id === lessonId);
   if (!lesson)
     return (
