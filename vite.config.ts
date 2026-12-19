@@ -7,7 +7,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["icon.svg", "audio/*.wav"],
+      includeAssets: ["icon.svg"],
       manifest: {
         name: "Рядом — занятия для речи",
         short_name: "Рядом",
@@ -22,7 +22,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png,wav}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,mp3}"],
         maximumFileSizeToCacheInBytes: 5000000,
       },
     }),

@@ -1,0 +1,50 @@
+version: '3'
+
+vars:
+  VP: vp
+  PYTHON: python3
+  VENV: .venv
+  AUDIO_PYTHON: '{{.VENV}}/bin/python'
+
+tasks:
+  default:
+    desc: Показать список команд
+    cmds:
+      - task --list
+    silent: true
+
+  install:
+    desc: Установить зависимости приложения
+    cmds:
+      - '{{.VP}} install'
+
+  dev:
+    desc: Запустить сервер разработки
+    cmds:
+      - '{{.VP}} run dev'
+
+  build:
+    desc: Проверить TypeScript и собрать приложение
+    cmds:
+      - '{{.VP}} run build'
+
+  preview:
+    desc: Просмотреть production-сборку
+    cmds:
+      - '{{.VP}} run preview'
+
+  test:
+    desc: Запустить тесты
+    cmds:
+      - '{{.VP}} run test'
+
+  audio-setup:
+    desc: Подготовить окружение для генерации аудио
+    cmds:
+      - '{{.PYTHON}} -m venv "{{.VENV}}"'
+      - '"{{.AUDIO_PYTHON}}" -m pip install edge-tts==7.4.2'
+
+  audio:
+    desc: Пересоздать аудиофайлы занятий
+    cmds:
+      - '"{{.AUDIO_PYTHON}}" scripts/generate-audio.py'
