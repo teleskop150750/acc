@@ -1,7 +1,8 @@
+import styles from "./lesson-card.module.css";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import type { Lesson } from "@/entities/lesson";
-import type { Progress } from "@/entities/progress";
+import type { Lesson } from "#src/entities/lesson";
+import type { Progress } from "#src/entities/progress";
 
 export function LessonCard({
   lesson,
@@ -14,13 +15,14 @@ export function LessonCard({
 }) {
   return (
     <Link
-      className={`lesson-card ${lesson.color}`}
+      className={styles["lesson-card"]}
+      data-color={lesson.color}
       to="/lesson/$lessonId"
       params={{ lessonId: lesson.id }}
     >
-      <div className="card-top">
-        <span className="card-number">{String(i + 1).padStart(2, "0")}</span>
-        <span className="card-icon">
+      <div className={styles["card-top"]}>
+        <span className={styles["card-number"]}>{String(i + 1).padStart(2, "0")}</span>
+        <span className={styles["card-icon"]}>
           {i === 0
             ? "✳"
             : i === 1
@@ -36,10 +38,10 @@ export function LessonCard({
                       : "●"}
         </span>
       </div>
-      <span className="card-tag">{lesson.tag}</span>
-      <h3>{lesson.title}</h3>
-      <p>{lesson.description}</p>
-      <div className="card-bottom">
+      <span className={styles["card-tag"]}>{lesson.tag}</span>
+      <h3 className={styles["card-title"]}>{lesson.title}</h3>
+      <p className={styles["card-description"]}>{lesson.description}</p>
+      <div className={styles["card-bottom"]}>
         <span>
           {progress[lesson.id]?.completed
             ? "Завершено ✓"
@@ -47,7 +49,7 @@ export function LessonCard({
               ? `Продолжить · ${progress[lesson.id].index + 1} из ${lesson.steps.length}`
               : `${lesson.steps.length} заданий`}
         </span>
-        <span className="card-arrow">
+        <span className={styles["card-arrow"]}>
           <ArrowRight size={19} />
         </span>
       </div>

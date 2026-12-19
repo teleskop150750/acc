@@ -48,6 +48,11 @@ tasks:
     cmds:
       - "{{.VP}} run lint"
 
+  lint-css:
+    desc: Проверить CSS с помощью Stylelint
+    cmds:
+      - "{{.VP}} run lint:css"
+
   fmt:
     desc: Отформатировать файлы
     cmds:

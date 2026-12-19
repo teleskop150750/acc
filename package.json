@@ -3,20 +3,24 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "imports": {
+    "#src/*": "./src/*"
+  },
   "scripts": {
     "dev": "vp dev --host 0.0.0.0",
-    "build": "tsc -b && vp build",
+    "build": "tsc -b --runExternalCode && tsc -p tsconfig.styles.json --runExternalCode && vp build",
     "preview": "vp preview --host 0.0.0.0",
-    "check": "vp check",
-    "lint": "vp lint",
+    "check": "vp check && tsc -p tsconfig.styles.json --runExternalCode && stylelint \"src/**/*.css\"",
+    "lint": "vp lint && stylelint \"src/**/*.css\"",
     "fmt": "vp fmt",
     "list": "corepack pnpm list",
-    "test": "vp test run"
+    "test": "vp test run",
+    "lint:css": "stylelint \"src/**/*.css\""
   },
   "dependencies": {
     "@tanstack/react-router": "^1.171.0",
-    "@ui-sdk/core": "0.1.0-beta.26",
-    "@ui-sdk/react": "0.1.0-beta.26",
+    "@ui-sdk/core": "^0.1.0-beta.26",
+    "@ui-sdk/react": "^0.1.0-beta.26",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
@@ -32,7 +36,11 @@
     "typescript": "^7.1.2",
     "vite": "catalog:",
     "vite-plugin-pwa": "^2.0.0",
-    "vite-plus": "catalog:"
+    "vite-plus": "catalog:",
+    "css-modules-content-mapper": "^1.0.1",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
+    "stylelint-declaration-strict-value": "^1.13.0"
   },
   "packageManager": "pnpm@12.30.1"
 }

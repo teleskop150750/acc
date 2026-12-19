@@ -1,0 +1,23 @@
+@layer components {
+  .wrap {
+    max-width: 1220px;
+    margin: auto;
+    padding-left: 34px;
+    padding-right: 34px;
+  }
+
+  .not-found {
+    padding-top: 70px;
+  }
+
+  .not-found-link {
+    text-decoration: underline;
+  }
+
+  @media (width <= 750px) {
+    .wrap {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+}

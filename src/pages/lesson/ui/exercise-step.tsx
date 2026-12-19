@@ -1,3 +1,4 @@
+import styles from "./exercise-step.module.css";
 import { MatchExercise } from "./match-exercise";
 import { PictureExercise } from "./picture-exercise";
 import { ChoiceExercise } from "./choice-exercise";
@@ -6,8 +7,8 @@ import { RepeatExercise } from "./repeat-exercise";
 import { useEffect, useState } from "react";
 import { Button } from "@ui-sdk/react/button";
 import { Check, ChevronRight, CircleHelp, Pause, Volume2 } from "lucide-react";
-import { play } from "@/shared/lib/audio";
-import type { Lesson, Step } from "@/entities/lesson";
+import { play } from "#src/shared/lib/audio";
+import type { Lesson, Step } from "#src/entities/lesson";
 
 export function ExerciseStep({
   step,
@@ -40,48 +41,50 @@ export function ExerciseStep({
     play("Подсказка: выберите правильный ответ.");
   }
   return (
-    <section className="exercise-card">
-      <div className="instruction-row">
-        <span className="step-label">
+    <section className={styles["exercise-card"]}>
+      <div className={styles["instruction-row"]}>
+        <span className={styles["step-label"]}>
           {step.kind === "repeat"
             ? "ПОВТОРЯЕМ ВМЕСТЕ"
             : isQuiz
               ? "ПОПРОБУЙТЕ ВЫБРАТЬ"
               : "ГОВОРИМ ВМЕСТЕ"}
         </span>
-        <Button className="listen-small" onClick={() => play(step.instruction)}>
+        <Button className={styles["listen-small"]} onClick={() => play(step.instruction)}>
           <Volume2 size={19} /> Инструкция
         </Button>
       </div>
-      <h1 className="instruction">{step.instruction}</h1>
+      <h1 className={styles["instruction"]}>{step.instruction}</h1>
       {step.kind === "repeat" && <RepeatExercise step={step} />}
       {step.kind === "speak" && <SpeakExercise step={step} lesson={lesson} />}
       {step.kind === "choice" && <ChoiceExercise step={step} hint={hint} answer={answer} />}
       {step.kind === "picture" && <PictureExercise step={step} hint={hint} answer={answer} />}
       {step.kind === "match" && <MatchExercise step={step} hint={hint} answer={answer} />}
       {isQuiz && (
-        <div className="feedback-area" aria-live="polite">
+        <div className={styles["feedback-area"]} aria-live="polite">
           {feedback === "correct" ? (
-            <p className="feedback correct">
+            <p className={`${styles.feedback} ${styles.correct}`}>
               <Check size={20} /> Верно! Отлично.
             </p>
           ) : feedback === "wrong" ? (
-            <p className="feedback wrong">Ничего страшного, попробуйте ещё раз.</p>
+            <p className={`${styles.feedback} ${styles.wrong}`}>
+              Ничего страшного, попробуйте ещё раз.
+            </p>
           ) : (
             <span />
           )}
           {feedback !== "correct" && (
-            <Button className="hint-button" onClick={showHint}>
+            <Button className={styles["hint-button"]} onClick={showHint}>
               <CircleHelp size={19} /> Подсказка
             </Button>
           )}
         </div>
       )}
-      <div className="exercise-actions">
-        <span className="action-help">
+      <div className={styles["exercise-actions"]}>
+        <span className={styles["action-help"]}>
           <Pause size={17} /> Можно сделать паузу
         </span>
-        <Button className="primary-button" onClick={onNext}>
+        <Button className={styles["primary-button"]} onClick={onNext}>
           {last ? "Завершить" : feedback === "correct" || !isQuiz ? "Далее" : "Пропустить"}{" "}
           <ChevronRight size={22} />
         </Button>

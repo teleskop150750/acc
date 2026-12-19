@@ -1,6 +1,8 @@
-import type { Step } from "@/entities/lesson";
+import shared from "./exercise-shared.module.css";
+import styles from "./picture-exercise.module.css";
+import type { Step } from "#src/entities/lesson";
 import { Button } from "@ui-sdk/react/button";
-import { play } from "@/shared/lib/audio";
+import { play } from "#src/shared/lib/audio";
 import { Volume2 } from "lucide-react";
 
 const pictures: Record<string, string> = { Чашка: "☕", Дом: "🏠", Солнце: "☀️", Цветы: "🌷" };
@@ -16,22 +18,24 @@ export function PictureExercise({
 }) {
   return (
     <>
-      <div className="picture-prompt">
-        <Button className="sound-button" onClick={() => play(step.display)}>
+      <div className={styles["picture-prompt"]}>
+        <Button className={shared["sound-button"]} onClick={() => play(step.display)}>
           <Volume2 size={23} /> Послушать слово
         </Button>
-        <p>Найдите картинку</p>
+        <p className={styles["picture-description"]}>Найдите картинку</p>
       </div>
-      <div className="options pictures">
+      <div className={`${shared["options"]} ${styles["pictures"]}`}>
         {step.options?.map((option) => (
           <Button
             key={option}
             aria-label={option}
-            className={`option picture-option ${hint && option === step.answer ? "hinted" : ""}`}
+            className={`${shared.option} ${styles["picture-option"]} ${hint && option === step.answer ? shared.hinted : ""}`}
             onClick={() => answer(option)}
           >
-            <span aria-hidden="true">{pictures[option]}</span>
-            <small>{option}</small>
+            <span className={styles["picture-icon"]} aria-hidden="true">
+              {pictures[option]}
+            </span>
+            <small className={styles["picture-label"]}>{option}</small>
           </Button>
         ))}
       </div>

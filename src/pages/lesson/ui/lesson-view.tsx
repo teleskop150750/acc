@@ -1,12 +1,14 @@
+import styles from "./lesson-view.module.css";
+import layout from "#src/shared/ui/layout/layout.module.css";
 import { LessonFinish } from "./lesson-finish";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Button } from "@ui-sdk/react/button";
 import { ArrowLeft, Heart, X } from "lucide-react";
-import { Header } from "@/shared/ui/site-header";
-import { stopPlaying } from "@/shared/lib/audio";
-import type { Lesson } from "@/entities/lesson";
-import { readProgress, saveProgress } from "@/entities/progress";
+import { Header } from "#src/shared/ui/site-header";
+import { stopPlaying } from "#src/shared/lib/audio";
+import type { Lesson } from "#src/entities/lesson";
+import { readProgress, saveProgress } from "#src/entities/progress";
 import { ExerciseStep } from "./exercise-step";
 
 export function LessonView({ lesson }: { lesson: Lesson }) {
@@ -47,14 +49,14 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
   return (
     <>
       <Header />
-      <main className="exercise wrap">
-        <div className="exercise-top">
-          <Link to="/" className="back-link">
+      <main className={`${styles["exercise"]} ${layout["wrap"]}`}>
+        <div className={styles["exercise-top"]}>
+          <Link to="/" className={styles["back-link"]}>
             <ArrowLeft size={20} /> Все занятия
           </Link>
-          <span className="exercise-category">{lesson.title}</span>
+          <span className={styles["exercise-category"]}>{lesson.title}</span>
           <Button
-            className="close-button"
+            className={styles["close-button"]}
             onClick={() => navigate({ to: "/" })}
             aria-label="Выйти из занятия"
           >
@@ -65,14 +67,18 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
           <LessonFinish restart={restart} />
         ) : (
           <>
-            <div className="progress-meta">
+            <div className={styles["progress-meta"]}>
               <span>
-                Задание {index + 1} <span className="muted">из {lesson.steps.length}</span>
+                Задание {index + 1}{" "}
+                <span className={styles["muted"]}>из {lesson.steps.length}</span>
               </span>
-              <span>Не торопитесь</span>
+              <span className={styles["progress-hint"]}>Не торопитесь</span>
             </div>
-            <div className="progress-track">
-              <span style={{ width: `${((index + 1) / lesson.steps.length) * 100}%` }} />
+            <div className={styles["progress-track"]}>
+              <span
+                className={styles["progress-fill"]}
+                style={{ width: `${((index + 1) / lesson.steps.length) * 100}%` }}
+              />
             </div>
             <ExerciseStep
               key={`${lesson.id}-${index}`}
@@ -81,7 +87,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
               onNext={next}
               last={index === lesson.steps.length - 1}
             />
-            <p className="bottom-note">
+            <p className={styles["bottom-note"]}>
               <Heart size={16} /> Отдыхайте, когда нужно. Можно вернуться позже.
             </p>
           </>

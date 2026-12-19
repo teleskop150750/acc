@@ -3,7 +3,6 @@ import tailwindcss from "@tailwindcss/vite";
 import { TanStackRouterVite } from "@tanstack/router-plugin/vite";
 import { defineConfig, lazyPlugins } from "vite-plus";
 import { VitePWA } from "vite-plugin-pwa";
-import { fileURLToPath } from "node:url";
 
 export default defineConfig({
   fmt: {
@@ -45,9 +44,4 @@ export default defineConfig({
       },
     }),
   ]),
-  resolve: {
-    alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url)),
-    },
-  },
 });

@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.styles.tsbuildinfo"
+  },
+  "contentMappers": [
+    {
+      "package": "css-modules-content-mapper",
+      "extensions": [".module.css"]
+    }
+  ]
+}

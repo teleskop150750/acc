@@ -8,21 +8,25 @@
     "allowArbitraryExtensions": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
-
     "moduleResolution": "bundler",
     "paths": {
-      "@/*": ["./src/*"]
+      "#src/*": ["./src/*"]
     },
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
-
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  "contentMappers": [
+    {
+      "package": "css-modules-content-mapper",
+      "extensions": [".module.css"]
+    }
+  ]
 }

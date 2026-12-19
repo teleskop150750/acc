@@ -1,0 +1,110 @@
+@layer components {
+  .lesson-card {
+    border: 1px solid var(--color-palette-e3e8e0);
+    border-radius: 15px;
+    background: var(--color-surface);
+    min-height: 235px;
+    padding: 21px 23px 17px;
+    display: flex;
+    flex-direction: column;
+    transition:
+      transform 0.15s,
+      box-shadow 0.15s;
+  }
+
+  .lesson-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px var(--color-palette-294b3910);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+  }
+
+  .card-number {
+    font-size: 12px;
+    color: var(--color-palette-a6b0a7);
+    letter-spacing: 1px;
+  }
+
+  .card-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    background: var(--color-palette-e8f0e9);
+    color: var(--color-palette-759985);
+  }
+
+  [data-color="peach"] .card-icon {
+    background: var(--color-palette-f8eae0);
+    color: var(--color-palette-c68f70);
+  }
+
+  [data-color="lavender"] .card-icon {
+    background: var(--color-palette-f0ebf4);
+    color: var(--color-palette-9e8cae);
+  }
+
+  [data-color="blue"] .card-icon {
+    background: var(--color-palette-e8eff3);
+    color: var(--color-palette-7e9aaa);
+    font-size: 17px;
+  }
+
+  [data-color="butter"] .card-icon {
+    background: var(--color-palette-f7f0dd);
+    color: var(--color-palette-c2a462);
+  }
+
+  .card-tag {
+    font-size: 11px;
+    color: var(--color-palette-8da094);
+    margin-top: 12px;
+  }
+
+  .card-title {
+    font-family: var(--font-heading);
+    font-size: 21px;
+    letter-spacing: -0.4px;
+    font-weight: 500;
+    margin: 6px 0;
+  }
+
+  .card-description {
+    color: var(--color-palette-87948b);
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .card-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--color-palette-89998f);
+    font-size: 13px;
+  }
+
+  .card-arrow {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--color-palette-f1f5f0);
+    color: var(--color-palette-527a63);
+    display: grid;
+    place-items: center;
+  }
+
+  @media (width <= 480px) {
+    .lesson-card {
+      min-height: 200px;
+    }
+  }
+}

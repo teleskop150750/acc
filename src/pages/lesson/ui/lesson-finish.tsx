@@ -1,21 +1,24 @@
 import { Link } from "@tanstack/react-router";
 import { Button } from "@ui-sdk/react/button";
 import { Heart, House, RotateCcw } from "lucide-react";
+import styles from "./lesson-finish.module.css";
 
 export function LessonFinish({ restart }: { restart: () => void }) {
   return (
-    <section className="finish-card">
-      <span className="finish-icon">
+    <section className={styles.card}>
+      <span className={styles.icon}>
         <Heart size={40} fill="currentColor" />
       </span>
-      <span className="overline">ЗАНЯТИЕ ЗАВЕРШЕНО</span>
-      <h1>Вы молодцы!</h1>
-      <p>Вы прошли все задания. Можно отдохнуть или позаниматься ещё немного.</p>
-      <div className="finish-actions">
-        <Link className="primary-button" to="/">
+      <span className={styles.overline}>ЗАНЯТИЕ ЗАВЕРШЕНО</span>
+      <h1 className={styles.title}>Вы молодцы!</h1>
+      <p className={styles.description}>
+        Вы прошли все задания. Можно отдохнуть или позаниматься ещё немного.
+      </p>
+      <div className={styles.actions}>
+        <Link className={`${styles.button} ${styles.primary}`} to="/">
           <House size={20} /> К занятиям
         </Link>
-        <Button className="secondary-button" onClick={restart}>
+        <Button className={`${styles.button} ${styles.secondary}`} onClick={restart}>
           <RotateCcw size={19} /> Начать заново
         </Button>
       </div>

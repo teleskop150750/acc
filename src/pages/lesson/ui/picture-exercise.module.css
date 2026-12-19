@@ -1,0 +1,51 @@
+@layer components {
+  .picture-description {
+    color: var(--color-palette-83968a);
+    margin: 0;
+    font-size: 15px;
+    margin-top: 12px;
+  }
+
+  .picture-prompt {
+    text-align: center;
+    background: var(--color-palette-f3f7f1);
+    border-radius: 14px;
+    padding: 24px;
+  }
+
+  .picture-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    min-width: 0;
+    min-height: 74px;
+    padding: 12px;
+    white-space: normal;
+    gap: 6px;
+  }
+
+  .picture-icon {
+    flex: none;
+    font-size: 45px;
+    line-height: 1;
+  }
+
+  .picture-label {
+    max-width: 100%;
+    font-size: 15px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  @media (width <= 480px) {
+    .pictures {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .picture-icon {
+      font-size: 32px;
+    }
+  }
+}

@@ -1,6 +1,8 @@
-import type { Step } from "@/entities/lesson";
+import shared from "./exercise-shared.module.css";
+import styles from "./match-exercise.module.css";
+import type { Step } from "#src/entities/lesson";
 import { Button } from "@ui-sdk/react/button";
-import { play } from "@/shared/lib/audio";
+import { play } from "#src/shared/lib/audio";
 import { useState } from "react";
 
 export function MatchExercise({
@@ -15,11 +17,11 @@ export function MatchExercise({
   const [selectedNumber, setSelectedNumber] = useState(false);
   return (
     <>
-      <p className="match-instruction">
+      <p className={styles["match-instruction"]}>
         {selectedNumber ? "Теперь выберите группу кружков" : "Сначала нажмите на цифру"}
       </p>
       <Button
-        className={`number-button ${selectedNumber ? "number-selected" : ""}`}
+        className={`${styles["number-button"]} ${selectedNumber ? styles["number-selected"] : ""}`}
         onClick={() => {
           setSelectedNumber(true);
           play("Теперь выберите кружки.");
@@ -27,17 +29,17 @@ export function MatchExercise({
       >
         {step.display}
       </Button>
-      <div className="options circle-options">
+      <div className={`${shared["options"]} ${styles["circle-options"]}`}>
         {step.options?.map((option) => (
           <Button
             key={option}
             disabled={!selectedNumber}
             aria-label={`${option} кружков`}
-            className={`option circles ${hint && option === step.answer ? "hinted" : ""}`}
+            className={`${shared.option} ${styles.circles} ${hint && option === step.answer ? shared.hinted : ""}`}
             onClick={() => answer(option)}
           >
             {Array.from({ length: Number(option) }, (_, i) => (
-              <span key={i} />
+              <span className={styles["circle-dot"]} key={i} />
             ))}
           </Button>
         ))}

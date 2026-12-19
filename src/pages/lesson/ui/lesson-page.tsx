@@ -1,6 +1,7 @@
+import styles from "#src/shared/ui/layout/layout.module.css";
 import { Link, useParams } from "@tanstack/react-router";
-import { Header } from "@/shared/ui/site-header";
-import { lessons } from "@/entities/lesson";
+import { Header } from "#src/shared/ui/site-header";
+import { lessons } from "#src/entities/lesson";
 import { LessonView } from "./lesson-view";
 
 export function LessonPage() {
@@ -10,9 +11,11 @@ export function LessonPage() {
     return (
       <>
         <Header />
-        <main className="wrap not-found">
+        <main className={`${styles.wrap} ${styles["not-found"]}`}>
           <h1>Занятие не найдено</h1>
-          <Link to="/">Вернуться к занятиям</Link>
+          <Link className={styles["not-found-link"]} to="/">
+            Вернуться к занятиям
+          </Link>
         </main>
       </>
     );

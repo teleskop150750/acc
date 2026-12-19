@@ -2,6 +2,12 @@
 
 Личные занятия для речи с близкими. Приложение не оценивает произношение и дополняет занятия с логопедом.
 
+## Стили и CSS Modules
+
+Стили компонента размещайте рядом с ним в файле `*.module.css`, используя классы и атрибуты вместо селекторов тегов. Общие переменные дизайн-системы находятся в `src/app/styles/tokens.css`; в CSS Modules цвета задаются через переменные. Общие стили упражнений находятся в `src/pages/lesson/ui/exercise-shared.module.css`, а стили контейнера — в `src/shared/ui/layout/layout.module.css`. В `src/app/styles/global.css` остаются только базовые стили и подключения.
+
+`task lint-css` запускает Stylelint, а `task check` и `task build` дополнительно проверяют имена классов через `css-modules-content-mapper`. Для подсказок в VS Code установите расширения TypeScript 7 и CSS Modules Content Mapper, включите TypeScript 7 командой «TypeScript: Enable TypeScript 7», доверьтесь рабочей области и разрешите запуск content mappers. Конфигурация проверки находится в `tsconfig.styles.json`; запуск mapper требует флаг TypeScript `--runExternalCode`.
+
 ## Запуск
 
 Установите [Task](https://taskfile.dev/docs/installation) и Vite+, затем установите зависимости командой `task install` и запустите `task dev`. Production-сборка: `task build`; её можно проверить через `task preview`. Все команды перечислены в `task --list` и `AGENTS.md`.

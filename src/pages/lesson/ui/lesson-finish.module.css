@@ -1,0 +1,82 @@
+@layer components {
+  .card {
+    text-align: center;
+    background: var(--color-surface);
+    border: 1px solid;
+    border-color: var(--color-border);
+    border-radius: 20px;
+    padding: 64px 30px;
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    margin: 0 auto 25px;
+    width: 80px;
+    height: 80px;
+    border-radius: 28px;
+    background: var(--color-accent-soft);
+    color: var(--color-accent-icon);
+  }
+
+  .overline {
+    font-size: 11px;
+    letter-spacing: 1.6px;
+    font-weight: 700;
+    color: var(--color-label);
+  }
+
+  .title {
+    font-family: var(--font-heading);
+    letter-spacing: -1.8px;
+    font-weight: 500;
+    font-size: 40px;
+    margin: 15px;
+  }
+
+  .description {
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .button {
+    min-height: 54px;
+    padding: 0 23px;
+    border: 0;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-weight: 700;
+  }
+
+  .primary {
+    background: var(--color-primary);
+    color: var(--color-surface);
+  }
+
+  .primary:hover {
+    background: var(--color-primary-hover);
+  }
+
+  .secondary {
+    background: var(--color-secondary);
+    color: var(--color-secondary-text);
+  }
+
+  @media (width <= 480px) {
+    .actions {
+      flex-direction: column;
+    }
+  }
+}

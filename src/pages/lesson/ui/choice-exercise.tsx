@@ -1,6 +1,8 @@
-import type { Step } from "@/entities/lesson";
+import shared from "./exercise-shared.module.css";
+import styles from "./choice-exercise.module.css";
+import type { Step } from "#src/entities/lesson";
 import { Button } from "@ui-sdk/react/button";
-import { play } from "@/shared/lib/audio";
+import { play } from "#src/shared/lib/audio";
 import { Volume2 } from "lucide-react";
 
 export function ChoiceExercise({
@@ -14,21 +16,21 @@ export function ChoiceExercise({
 }) {
   return (
     <>
-      <div className="sentence">
+      <div className={styles["sentence"]}>
         <span>{step.display}</span>
         <Button
-          className="icon-sound"
+          className={styles["icon-sound"]}
           onClick={() => play(step.display)}
           aria-label="Прослушать предложение"
         >
           <Volume2 size={23} />
         </Button>
       </div>
-      <div className="options">
+      <div className={shared["options"]}>
         {step.options?.map((option) => (
           <Button
             key={option}
-            className={`option ${hint && option === step.answer ? "hinted" : ""}`}
+            className={`${shared.option} ${hint && option === step.answer ? shared.hinted : ""}`}
             onClick={() => answer(option)}
           >
             {option}
