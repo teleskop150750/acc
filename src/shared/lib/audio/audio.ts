@@ -1,4 +1,4 @@
-import audioFiles from "../audio.json";
+import audioFiles from "./audio-files.json";
 
 const sounds: Record<string, string> = audioFiles;
 let playing: HTMLAudioElement | undefined;

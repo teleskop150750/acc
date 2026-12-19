@@ -8,11 +8,11 @@ import {
   RotateCcw,
   X,
 } from "lucide-react";
-import { Header } from "../shared/header";
-import { stopPlaying } from "../shared/audio";
-import { lessons, type Lesson } from "../shared/lesson";
-import { readProgress, saveProgress } from "../shared/progress";
-import { ExerciseStep } from "../widgets/exercise-step";
+import { Header } from "@/shared/ui/site-header";
+import { stopPlaying } from "@/shared/lib/audio";
+import { lessons, type Lesson } from "@/entities/lesson";
+import { readProgress, saveProgress } from "@/entities/progress";
+import { ExerciseStep } from "./exercise-step";
 
 export function LessonPage({ lessonId }: { lessonId: string }) {
   const lesson = lessons.find((item) => item.id === lessonId);

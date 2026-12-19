@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { ArrowRight, Heart } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { Header } from "../shared/header";
-import { lessons } from "../shared/lesson";
-import { readProgress } from "../shared/progress";
+import { Header } from "@/shared/ui/site-header";
+import { lessons } from "@/entities/lesson";
+import { readProgress } from "@/entities/progress";
 
 export function HomePage() {
   const [progress] = useState(readProgress);

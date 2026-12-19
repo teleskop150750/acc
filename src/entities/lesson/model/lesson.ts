@@ -1,4 +1,4 @@
-import lessonsData from "../lessons.json";
+import lessonsData from "./lessons.json";
 
 export type Step = {
   kind: string;
@@ -16,7 +16,5 @@ export type Lesson = {
   color: string;
   steps: Step[];
 };
-
-export type Progress = Record<string, { index: number; completed: boolean }>;
 
 export const lessons: Lesson[] = lessonsData;

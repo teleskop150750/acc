@@ -9,7 +9,7 @@ import edge_tts
 root = Path(__file__).resolve().parent.parent
 voice = 'ru-RU-SvetlanaNeural'
 rate = '-20%'
-lessons = json.loads((root / 'src/lessons.json').read_text(encoding='utf-8'))
+lessons = json.loads((root / 'src/entities/lesson/model/lessons.json').read_text(encoding='utf-8'))
 texts = {'Верно! Отлично.', 'Попробуйте ещё раз.', 'Подсказка: выберите правильный ответ.', 'Выберите цифру.', 'Теперь выберите кружки.'}
 for lesson in lessons:
     for step in lesson['steps']:
@@ -42,7 +42,7 @@ async def main():
         await asyncio.gather(*(generate(text) for text in files))
         for name in files.values():
             (temporary_dir / name).replace(audio_dir / name)
-    (root / 'src/audio.json').write_text(json.dumps(files, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (root / 'src/shared/lib/audio/audio-files.json').write_text(json.dumps(files, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'Создано аудиозаписей: {len(files)}')
 
 

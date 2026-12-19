@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Button } from "@ui-sdk/react/button";
 import { Check, ChevronRight, CircleHelp, Pause, Volume2 } from "lucide-react";
-import { play } from "../shared/audio";
-import type { Lesson, Step } from "../shared/lesson";
+import { play } from "@/shared/lib/audio";
+import type { Lesson, Step } from "@/entities/lesson";
 
 const pictures: Record<string, string> = { Чашка: "☕", Дом: "🏠", Солнце: "☀️", Цветы: "🌷" };
 

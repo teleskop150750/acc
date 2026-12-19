@@ -1,4 +1,4 @@
-import type { Progress } from "./lesson";
+export type Progress = Record<string, { index: number; completed: boolean }>;
 
 export function readProgress(): Progress {
   try {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import { existsSync, statSync } from "node:fs";
-import lessons from "./lessons.json";
-import audio from "./audio.json";
+import lessons from "./model/lessons.json";
+import audio from "../../shared/lib/audio/audio-files.json";
 
 describe("материалы занятий", () => {
   it("содержат ответы среди вариантов и корректное количество кружков", () => {

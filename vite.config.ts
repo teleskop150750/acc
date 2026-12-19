@@ -3,13 +3,14 @@ import tailwindcss from "@tailwindcss/vite";
 import { TanStackRouterVite } from "@tanstack/router-plugin/vite";
 import { defineConfig, lazyPlugins } from "vite-plus";
 import { VitePWA } from "vite-plugin-pwa";
+import { fileURLToPath } from "node:url";
 
 export default defineConfig({
   plugins: lazyPlugins(() => [
     tailwindcss(),
     TanStackRouterVite({
-      routesDirectory: "./src/routes",
-      generatedRouteTree: "./src/routeTree.gen.ts",
+      routesDirectory: "./src/app/routes",
+      generatedRouteTree: "./src/app/route-tree.gen.ts",
       autoCodeSplitting: true,
     }),
     react(),
@@ -35,4 +36,9 @@ export default defineConfig({
       },
     }),
   ]),
+  resolve: {
+    alias: {
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+    },
+  },
 });
