@@ -8,8 +8,8 @@
     "audio": "d0d19ff84fafb63b.mp3"
   },
   "feedback.correct": {
-    "text": "Верно! Отлично.",
-    "audio": "04cac1680373d2ae.mp3"
+    "text": "Верно!",
+    "audio": "b4e9e7856d6015d9.mp3"
   },
   "word.water": {
     "text": "Вода",
@@ -222,5 +222,73 @@
   "display.count_down": {
     "text": "10 · 9 · 8 · 7 · 6 · 5 · 4 · 3 · 2 · 1",
     "audio": null
+  },
+  "lesson.today": {
+    "text": "Сегодняшний день",
+    "audio": "e51b8479ea222aa6.mp3"
+  },
+  "lesson.week": {
+    "text": "Дни недели",
+    "audio": "86f463bef6393889.mp3"
+  },
+  "lesson.words": {
+    "text": "Слова и фразы",
+    "audio": "6aa8a6622c80e583.mp3"
+  },
+  "lesson.reading": {
+    "text": "Читаем вслух",
+    "audio": "5f2b829ca8fd5512.mp3"
+  },
+  "lesson.sentences": {
+    "text": "Подберите слово",
+    "audio": "36749185bc209535.mp3"
+  },
+  "lesson.pictures": {
+    "text": "Слушаем и выбираем",
+    "audio": "9676a650997b6c3b.mp3"
+  },
+  "lesson.numbers": {
+    "text": "Цифры и кружки",
+    "audio": "603e8fdf0adca418.mp3"
+  },
+  "number.1": {
+    "text": "1",
+    "audio": "6b86b273ff34fce1.mp3"
+  },
+  "number.2": {
+    "text": "2",
+    "audio": "d4735e3a265e16ee.mp3"
+  },
+  "number.3": {
+    "text": "3",
+    "audio": "4e07408562bedb8b.mp3"
+  },
+  "number.4": {
+    "text": "4",
+    "audio": "4b227777d4dd1fc6.mp3"
+  },
+  "number.5": {
+    "text": "5",
+    "audio": "ef2d127de37b942b.mp3"
+  },
+  "number.6": {
+    "text": "6",
+    "audio": "e7f6c011776e8db7.mp3"
+  },
+  "number.7": {
+    "text": "7",
+    "audio": "7902699be42c8a8e.mp3"
+  },
+  "number.8": {
+    "text": "8",
+    "audio": "2c624232cdd22177.mp3"
+  },
+  "number.9": {
+    "text": "9",
+    "audio": "19581e27de7ced00.mp3"
+  },
+  "number.10": {
+    "text": "10",
+    "audio": "4a44dc15364204a8.mp3"
   }
 }

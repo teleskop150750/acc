@@ -32,6 +32,20 @@ export function LessonCard({
   i: number;
   progress: Progress;
 }) {
+  const saved = progress[lesson.id];
+  const exerciseIndex = saved
+    ? lesson.exercises.findIndex((item) => item.id === saved.exerciseId)
+    : -1;
+  const exercise = lesson.exercises[exerciseIndex];
+  const stepIndex =
+    exercise && saved ? exercise.steps.findIndex((step) => step.id === saved.stepId) : -1;
+  const current =
+    exerciseIndex >= 0
+      ? lesson.exercises.slice(0, exerciseIndex).reduce((sum, item) => sum + item.steps.length, 0) +
+        stepIndex +
+        1
+      : 0;
+  const total = lesson.exercises.reduce((sum, item) => sum + item.steps.length, 0);
   return (
     <Link
       className={lessonCard.root}
@@ -50,11 +64,11 @@ export function LessonCard({
       <p className={lessonCard.description}>{lesson.description}</p>
       <div className={lessonCard.bottom}>
         <span>
-          {progress[lesson.id]?.completed
+          {saved?.completed
             ? "Завершено ✓"
-            : progress[lesson.id]?.index
-              ? `Продолжить · ${progress[lesson.id].index + 1} из ${lesson.steps.length}`
-              : `${lesson.steps.length} заданий`}
+            : current > 1
+              ? `Продолжить · ${current} из ${total}`
+              : `${lesson.exercises.length} ${lesson.exercises.length === 1 ? "задание" : "заданий"}`}
         </span>
         <span className={lessonCard.arrow}>
           <ArrowRightIcon size={19} />

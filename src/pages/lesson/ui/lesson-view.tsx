@@ -1,13 +1,13 @@
 import lessonView from "./lesson-view.module.css";
 import layout from "#src/shared/ui/layout/layout.module.css";
 import { LessonFinish } from "./lesson-finish";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Button } from "@ui-sdk/react/button";
 import { ArrowLeftIcon, HeartIcon, XIcon } from "lucide-react";
 import { Header } from "#src/shared/ui/site-header";
-import { stopPlaying } from "#src/shared/lib/audio";
-import type { Lesson } from "#src/entities/lesson";
+import { playSequence, stopPlaying, type PhraseKey } from "#src/shared/lib/audio";
+import type { Lesson, Step } from "#src/entities/lesson";
 import { readProgress, saveProgress } from "#src/entities/progress";
 import { ExerciseStep } from "./exercise-step";
 
@@ -15,37 +15,84 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
   const navigate = useNavigate();
   const [progress, setProgress] = useState(readProgress);
   const saved = progress[lesson.id];
-  const [index, setIndex] = useState(() =>
-    saved?.completed ? 0 : Math.min(saved?.index || 0, lesson.steps.length - 1),
-  );
+  const [position, setPosition] = useState(() => {
+    const exerciseIndex =
+      saved && !saved.completed
+        ? lesson.exercises.findIndex((item) => item.id === saved.exerciseId)
+        : 0;
+    const exercise = lesson.exercises[Math.max(exerciseIndex, 0)];
+    const stepIndex =
+      saved && !saved.completed ? exercise.steps.findIndex((item) => item.id === saved.stepId) : 0;
+    return { exerciseIndex: Math.max(exerciseIndex, 0), stepIndex: Math.max(stepIndex, 0) };
+  });
   const [finished, setFinished] = useState(false);
-  const step = lesson.steps[index];
-  function record(nextIndex: number, completed: boolean) {
-    const next = { ...progress, [lesson.id]: { index: nextIndex, completed } };
+  const exercise = lesson.exercises[position.exerciseIndex];
+  const stage = exercise.steps[position.stepIndex];
+  const step = { ...stage, kind: exercise.kind, instruction: exercise.instruction } as Step;
+  const last =
+    position.exerciseIndex === lesson.exercises.length - 1 &&
+    position.stepIndex === exercise.steps.length - 1;
+  const totalSteps = lesson.exercises.reduce((total, item) => total + item.steps.length, 0);
+  const currentStep =
+    lesson.exercises
+      .slice(0, position.exerciseIndex)
+      .reduce((total, item) => total + item.steps.length, 0) +
+    position.stepIndex +
+    1;
+  const previousExercise = useRef<string | undefined>(undefined);
+
+  function record(exerciseIndex: number, stepIndex: number, completed: boolean) {
+    const selected = lesson.exercises[exerciseIndex];
+    const next = {
+      ...progress,
+      [lesson.id]: {
+        version: 2 as const,
+        exerciseId: selected.id,
+        stepId: selected.steps[stepIndex].id,
+        completed,
+      },
+    };
     setProgress(next);
     saveProgress(next);
   }
   function next() {
     stopPlaying();
-    if (index + 1 >= lesson.steps.length) {
-      record(0, true);
+    if (last) {
+      record(0, 0, true);
       setFinished(true);
     } else {
-      record(index + 1, false);
-      setIndex(index + 1);
+      const nextPosition =
+        position.stepIndex + 1 < exercise.steps.length
+          ? { exerciseIndex: position.exerciseIndex, stepIndex: position.stepIndex + 1 }
+          : { exerciseIndex: position.exerciseIndex + 1, stepIndex: 0 };
+      record(nextPosition.exerciseIndex, nextPosition.stepIndex, false);
+      setPosition(nextPosition);
     }
   }
   function restart() {
-    record(0, false);
-    setIndex(0);
+    record(0, 0, false);
+    setPosition({ exerciseIndex: 0, stepIndex: 0 });
     setFinished(false);
   }
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    if (finished) {
+      previousExercise.current = undefined;
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      const keys: PhraseKey[] = [];
+      if (previousExercise.current === undefined) keys.push(lesson.titleAudio);
+      if (previousExercise.current !== exercise.id) keys.push(exercise.instruction);
+      if (exercise.autoPlayStep && exercise.kind !== "match") keys.push(stage.display as PhraseKey);
+      previousExercise.current = exercise.id;
+      playSequence(keys);
+    }, 0);
+    return () => {
+      window.clearTimeout(timer);
       stopPlaying();
-    },
-    [],
-  );
+    };
+  }, [finished, exercise, stage, lesson.titleAudio]);
+
   return (
     <>
       <Header />
@@ -69,23 +116,25 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
           <>
             <div className={lessonView.progressMeta}>
               <span>
-                Задание {index + 1}{" "}
-                <span className={lessonView.muted}>из {lesson.steps.length}</span>
+                Задание {position.exerciseIndex + 1}{" "}
+                <span className={lessonView.muted}>из {lesson.exercises.length}</span> · Этап{" "}
+                {position.stepIndex + 1}{" "}
+                <span className={lessonView.muted}>из {exercise.steps.length}</span>
               </span>
               <span className={lessonView.progressHint}>Не торопитесь</span>
             </div>
             <div className={lessonView.progressTrack}>
               <span
                 className={lessonView.progressFill}
-                style={{ width: `${((index + 1) / lesson.steps.length) * 100}%` }}
+                style={{ width: `${(currentStep / totalSteps) * 100}%` }}
               />
             </div>
             <ExerciseStep.Root
-              key={`${lesson.id}-${index}`}
+              key={`${lesson.id}-${exercise.id}-${stage.id}`}
               lesson={lesson}
               step={step}
               onNext={next}
-              last={index === lesson.steps.length - 1}
+              last={last}
             />
             <p className={lessonView.bottomNote}>
               <HeartIcon size={16} /> Отдыхайте, когда нужно. Можно вернуться позже.

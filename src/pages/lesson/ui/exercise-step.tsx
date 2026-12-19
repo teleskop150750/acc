@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Button } from "@ui-sdk/react/button";
 import { CheckIcon, ChevronRightIcon, CircleHelpIcon, PauseIcon, Volume2Icon } from "lucide-react";
 import { phrase, play, type PhraseKey } from "#src/shared/lib/audio";
@@ -95,13 +95,6 @@ function ExerciseStepRoot({
   const [feedback, setFeedback] = useState<FeedbackState>(null);
   const [hint, setHint] = useState(false);
   const isQuiz = ["choice", "picture", "match"].includes(step.kind);
-
-  useEffect(() => {
-    play(
-      step.instruction,
-      step.kind === "repeat" || step.kind === "picture" ? () => play(step.display) : undefined,
-    );
-  }, [step]);
 
   function answer(value: string) {
     if (feedback === "correct") return;

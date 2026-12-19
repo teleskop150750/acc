@@ -7,34 +7,142 @@ export const lessons: Lesson[] = [
     description: "Дата, день недели и счёт",
     tag: "Начнём вместе",
     color: "sage",
-    steps: [
+    icon: "calendar",
+    titleAudio: "lesson.today",
+    exercises: [
       {
+        id: "name_date",
         kind: "speak",
         instruction: "instruction.name_date",
-        display: "display.today",
+        autoPlayStep: false,
+        steps: [
+          {
+            id: "display-today",
+            display: "display.today",
+          },
+        ],
       },
       {
+        id: "name_weekday",
         kind: "speak",
         instruction: "instruction.name_weekday",
-        display: "display.weekday",
+        autoPlayStep: false,
+        steps: [
+          {
+            id: "display-weekday",
+            display: "display.weekday",
+          },
+        ],
       },
       {
+        id: "name_time",
         kind: "speak",
         instruction: "instruction.name_time",
-        display: "display.time",
+        autoPlayStep: false,
+        steps: [
+          {
+            id: "display-time",
+            display: "display.time",
+          },
+        ],
       },
       {
-        kind: "speak",
+        id: "count_up",
+        kind: "repeat",
         instruction: "instruction.count_up",
-        display: "display.count_up",
+        autoPlayStep: true,
+        steps: [
+          {
+            id: "number-1",
+            display: "number.1",
+          },
+          {
+            id: "number-2",
+            display: "number.2",
+          },
+          {
+            id: "number-3",
+            display: "number.3",
+          },
+          {
+            id: "number-4",
+            display: "number.4",
+          },
+          {
+            id: "number-5",
+            display: "number.5",
+          },
+          {
+            id: "number-6",
+            display: "number.6",
+          },
+          {
+            id: "number-7",
+            display: "number.7",
+          },
+          {
+            id: "number-8",
+            display: "number.8",
+          },
+          {
+            id: "number-9",
+            display: "number.9",
+          },
+          {
+            id: "number-10",
+            display: "number.10",
+          },
+        ],
       },
       {
-        kind: "speak",
+        id: "count_down",
+        kind: "repeat",
         instruction: "instruction.count_down",
-        display: "display.count_down",
+        autoPlayStep: true,
+        steps: [
+          {
+            id: "number-10",
+            display: "number.10",
+          },
+          {
+            id: "number-9",
+            display: "number.9",
+          },
+          {
+            id: "number-8",
+            display: "number.8",
+          },
+          {
+            id: "number-7",
+            display: "number.7",
+          },
+          {
+            id: "number-6",
+            display: "number.6",
+          },
+          {
+            id: "number-5",
+            display: "number.5",
+          },
+          {
+            id: "number-4",
+            display: "number.4",
+          },
+          {
+            id: "number-3",
+            display: "number.3",
+          },
+          {
+            id: "number-2",
+            display: "number.2",
+          },
+          {
+            id: "number-1",
+            display: "number.1",
+          },
+        ],
       },
     ],
-    icon: "calendar",
   },
   {
     id: "week",
@@ -42,44 +150,46 @@ export const lessons: Lesson[] = [
     description: "Слушаем и повторяем",
     tag: "Говорим вместе",
     color: "peach",
-    steps: [
+    icon: "calendarDays",
+    titleAudio: "lesson.week",
+    exercises: [
       {
+        id: "listen_repeat",
         kind: "repeat",
         instruction: "instruction.listen_repeat",
-        display: "weekday.monday",
-      },
-      {
-        kind: "repeat",
-        instruction: "instruction.listen_repeat",
-        display: "weekday.tuesday",
-      },
-      {
-        kind: "repeat",
-        instruction: "instruction.listen_repeat",
-        display: "weekday.wednesday",
-      },
-      {
-        kind: "repeat",
-        instruction: "instruction.listen_repeat",
-        display: "weekday.thursday",
-      },
-      {
-        kind: "repeat",
-        instruction: "instruction.listen_repeat",
-        display: "weekday.friday",
-      },
-      {
-        kind: "repeat",
-        instruction: "instruction.listen_repeat",
-        display: "weekday.saturday",
-      },
-      {
-        kind: "repeat",
-        instruction: "instruction.listen_repeat",
-        display: "weekday.sunday",
+        autoPlayStep: true,
+        steps: [
+          {
+            id: "weekday-monday",
+            display: "weekday.monday",
+          },
+          {
+            id: "weekday-tuesday",
+            display: "weekday.tuesday",
+          },
+          {
+            id: "weekday-wednesday",
+            display: "weekday.wednesday",
+          },
+          {
+            id: "weekday-thursday",
+            display: "weekday.thursday",
+          },
+          {
+            id: "weekday-friday",
+            display: "weekday.friday",
+          },
+          {
+            id: "weekday-saturday",
+            display: "weekday.saturday",
+          },
+          {
+            id: "weekday-sunday",
+            display: "weekday.sunday",
+          },
+        ],
       },
     ],
-    icon: "calendarDays",
   },
   {
     id: "words",
@@ -87,44 +197,46 @@ export const lessons: Lesson[] = [
     description: "Произносим знакомые слова",
     tag: "Говорим вместе",
     color: "lavender",
-    steps: [
+    icon: "speech",
+    titleAudio: "lesson.words",
+    exercises: [
       {
+        id: "listen_repeat",
         kind: "repeat",
         instruction: "instruction.listen_repeat",
-        display: "word.house",
-      },
-      {
-        kind: "repeat",
-        instruction: "instruction.listen_repeat",
-        display: "word.sun",
-      },
-      {
-        kind: "repeat",
-        instruction: "instruction.listen_repeat",
-        display: "word.mother",
-      },
-      {
-        kind: "repeat",
-        instruction: "instruction.listen_repeat",
-        display: "word.cup",
-      },
-      {
-        kind: "repeat",
-        instruction: "instruction.listen_repeat",
-        display: "phrase.good_morning",
-      },
-      {
-        kind: "repeat",
-        instruction: "instruction.listen_repeat",
-        display: "phrase.want_water",
-      },
-      {
-        kind: "repeat",
-        instruction: "instruction.listen_repeat",
-        display: "phrase.thank_you",
+        autoPlayStep: true,
+        steps: [
+          {
+            id: "word-house",
+            display: "word.house",
+          },
+          {
+            id: "word-sun",
+            display: "word.sun",
+          },
+          {
+            id: "word-mother",
+            display: "word.mother",
+          },
+          {
+            id: "word-cup",
+            display: "word.cup",
+          },
+          {
+            id: "phrase-good_morning",
+            display: "phrase.good_morning",
+          },
+          {
+            id: "phrase-want_water",
+            display: "phrase.want_water",
+          },
+          {
+            id: "phrase-thank_you",
+            display: "phrase.thank_you",
+          },
+        ],
       },
     ],
-    icon: "speech",
   },
   {
     id: "reading",
@@ -132,34 +244,38 @@ export const lessons: Lesson[] = [
     description: "Слова и короткие фразы",
     tag: "В своём темпе",
     color: "blue",
-    steps: [
+    icon: "book",
+    titleAudio: "lesson.reading",
+    exercises: [
       {
+        id: "read_aloud",
         kind: "repeat",
         instruction: "instruction.read_aloud",
-        display: "word.water",
-      },
-      {
-        kind: "repeat",
-        instruction: "instruction.read_aloud",
-        display: "word.window",
-      },
-      {
-        kind: "repeat",
-        instruction: "instruction.read_aloud",
-        display: "word.flowers",
-      },
-      {
-        kind: "repeat",
-        instruction: "instruction.read_aloud",
-        display: "phrase.cup_on_table",
-      },
-      {
-        kind: "repeat",
-        instruction: "instruction.read_aloud",
-        display: "phrase.good_weather",
+        autoPlayStep: false,
+        steps: [
+          {
+            id: "word-water",
+            display: "word.water",
+          },
+          {
+            id: "word-window",
+            display: "word.window",
+          },
+          {
+            id: "word-flowers",
+            display: "word.flowers",
+          },
+          {
+            id: "phrase-cup_on_table",
+            display: "phrase.cup_on_table",
+          },
+          {
+            id: "phrase-good_weather",
+            display: "phrase.good_weather",
+          },
+        ],
       },
     ],
-    icon: "book",
   },
   {
     id: "sentences",
@@ -167,62 +283,64 @@ export const lessons: Lesson[] = [
     description: "Заканчиваем предложения",
     tag: "Выбираем ответ",
     color: "butter",
-    steps: [
+    icon: "text",
+    titleAudio: "lesson.sentences",
+    exercises: [
       {
+        id: "choose_word",
         kind: "choice",
         instruction: "instruction.choose_word",
-        display: "sentence.sun_outside",
-        options: ["answer.sun", "answer.porridge", "answer.river"],
-        answer: "answer.sun",
-      },
-      {
-        kind: "choice",
-        instruction: "instruction.choose_word",
-        display: "sentence.porridge",
-        options: ["answer.stamp", "answer.porridge_accusative", "answer.sun"],
-        answer: "answer.porridge_accusative",
-      },
-      {
-        kind: "choice",
-        instruction: "instruction.choose_word",
-        display: "sentence.volga",
-        options: ["answer.river", "answer.music", "answer.porridge"],
-        answer: "answer.river",
-      },
-      {
-        kind: "choice",
-        instruction: "instruction.choose_word",
-        display: "sentence.envelope",
-        options: ["answer.river", "answer.stamp", "answer.premiere"],
-        answer: "answer.stamp",
-      },
-      {
-        kind: "choice",
-        instruction: "instruction.choose_word",
-        display: "sentence.jazz",
-        options: [
-          "answer.music_accusative",
-          "answer.stamp_accusative",
-          "answer.porridge_accusative",
+        autoPlayStep: false,
+        steps: [
+          {
+            id: "sentence-sun_outside",
+            display: "sentence.sun_outside",
+            options: ["answer.sun", "answer.porridge", "answer.river"],
+            answer: "answer.sun",
+          },
+          {
+            id: "sentence-porridge",
+            display: "sentence.porridge",
+            options: ["answer.stamp", "answer.porridge_accusative", "answer.sun"],
+            answer: "answer.porridge_accusative",
+          },
+          {
+            id: "sentence-volga",
+            display: "sentence.volga",
+            options: ["answer.river", "answer.music", "answer.porridge"],
+            answer: "answer.river",
+          },
+          {
+            id: "sentence-envelope",
+            display: "sentence.envelope",
+            options: ["answer.river", "answer.stamp", "answer.premiere"],
+            answer: "answer.stamp",
+          },
+          {
+            id: "sentence-jazz",
+            display: "sentence.jazz",
+            options: [
+              "answer.music_accusative",
+              "answer.stamp_accusative",
+              "answer.porridge_accusative",
+            ],
+            answer: "answer.music_accusative",
+          },
+          {
+            id: "sentence-girl_hair",
+            display: "sentence.girl_hair",
+            options: ["answer.hair", "answer.river", "answer.sun"],
+            answer: "answer.hair",
+          },
+          {
+            id: "sentence-theatre",
+            display: "sentence.theatre",
+            options: ["answer.premiere", "answer.music_accusative", "answer.stamp"],
+            answer: "answer.premiere",
+          },
         ],
-        answer: "answer.music_accusative",
-      },
-      {
-        kind: "choice",
-        instruction: "instruction.choose_word",
-        display: "sentence.girl_hair",
-        options: ["answer.hair", "answer.river", "answer.sun"],
-        answer: "answer.hair",
-      },
-      {
-        kind: "choice",
-        instruction: "instruction.choose_word",
-        display: "sentence.theatre",
-        options: ["answer.premiere", "answer.music_accusative", "answer.stamp"],
-        answer: "answer.premiere",
       },
     ],
-    icon: "text",
   },
   {
     id: "pictures",
@@ -230,30 +348,36 @@ export const lessons: Lesson[] = [
     description: "Находим знакомые предметы",
     tag: "Выбираем ответ",
     color: "peach",
-    steps: [
+    icon: "image",
+    titleAudio: "lesson.pictures",
+    exercises: [
       {
+        id: "choose_picture",
         kind: "picture",
         instruction: "instruction.choose_picture",
-        display: "word.cup",
-        options: ["word.cup", "word.house", "word.sun"],
-        answer: "word.cup",
-      },
-      {
-        kind: "picture",
-        instruction: "instruction.choose_picture",
-        display: "word.sun",
-        options: ["word.flowers", "word.sun", "word.house"],
-        answer: "word.sun",
-      },
-      {
-        kind: "picture",
-        instruction: "instruction.choose_picture",
-        display: "word.house",
-        options: ["word.house", "word.cup", "word.flowers"],
-        answer: "word.house",
+        autoPlayStep: true,
+        steps: [
+          {
+            id: "word-cup",
+            display: "word.cup",
+            options: ["word.cup", "word.house", "word.sun"],
+            answer: "word.cup",
+          },
+          {
+            id: "word-sun",
+            display: "word.sun",
+            options: ["word.flowers", "word.sun", "word.house"],
+            answer: "word.sun",
+          },
+          {
+            id: "word-house",
+            display: "word.house",
+            options: ["word.house", "word.cup", "word.flowers"],
+            answer: "word.house",
+          },
+        ],
       },
     ],
-    icon: "image",
   },
   {
     id: "numbers",
@@ -261,57 +385,59 @@ export const lessons: Lesson[] = [
     description: "Соединяем количество и цифру",
     tag: "Считаем вместе",
     color: "sage",
-    steps: [
+    icon: "numbers",
+    titleAudio: "lesson.numbers",
+    exercises: [
       {
+        id: "match_number",
         kind: "match",
         instruction: "instruction.match_number",
-        display: "2",
-        options: ["4", "2", "1"],
-        answer: "2",
-      },
-      {
-        kind: "match",
-        instruction: "instruction.match_number",
-        display: "6",
-        options: ["3", "5", "6"],
-        answer: "6",
-      },
-      {
-        kind: "match",
-        instruction: "instruction.match_number",
-        display: "1",
-        options: ["1", "4", "3"],
-        answer: "1",
-      },
-      {
-        kind: "match",
-        instruction: "instruction.match_number",
-        display: "4",
-        options: ["2", "4", "5"],
-        answer: "4",
-      },
-      {
-        kind: "match",
-        instruction: "instruction.match_number",
-        display: "8",
-        options: ["6", "8", "5"],
-        answer: "8",
-      },
-      {
-        kind: "match",
-        instruction: "instruction.match_number",
-        display: "3",
-        options: ["5", "3", "2"],
-        answer: "3",
-      },
-      {
-        kind: "match",
-        instruction: "instruction.match_number",
-        display: "5",
-        options: ["8", "5", "4"],
-        answer: "5",
+        autoPlayStep: false,
+        steps: [
+          {
+            id: "2",
+            display: "2",
+            options: ["4", "2", "1"],
+            answer: "2",
+          },
+          {
+            id: "6",
+            display: "6",
+            options: ["3", "5", "6"],
+            answer: "6",
+          },
+          {
+            id: "1",
+            display: "1",
+            options: ["1", "4", "3"],
+            answer: "1",
+          },
+          {
+            id: "4",
+            display: "4",
+            options: ["2", "4", "5"],
+            answer: "4",
+          },
+          {
+            id: "8",
+            display: "8",
+            options: ["6", "8", "5"],
+            answer: "8",
+          },
+          {
+            id: "3",
+            display: "3",
+            options: ["5", "3", "2"],
+            answer: "3",
+          },
+          {
+            id: "5",
+            display: "5",
+            options: ["8", "5", "4"],
+            answer: "5",
+          },
+        ],
       },
     ],
-    icon: "numbers",
   },
 ];
