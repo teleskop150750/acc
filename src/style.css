@@ -1,3 +1,8 @@
+@import "@ui-sdk/core/layer.css";
+@import "tailwindcss";
+@import "@ui-sdk/core/web.css" layer(components);
+
+@layer components {
 :root {
   font-family: "DM Sans", Arial, sans-serif;
   color: #253b33;
@@ -835,4 +840,6 @@ a:focus-visible {
     margin-top: 18px;
     padding-top: 18px;
   }
+}
+
 }
