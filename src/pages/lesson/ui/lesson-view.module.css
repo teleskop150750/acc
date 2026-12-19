@@ -1,3 +1,5 @@
+@reference "#src/app/styles/global.css";
+
 @layer components {
   .root {
     max-width: 1000px;
@@ -7,7 +9,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 32px 0 42px;
+    margin: 25px 0 30px;
   }
 
   .backLink {
@@ -22,6 +24,7 @@
   .exerciseCategory {
     font-size: 14px;
     color: var(--sage-500);
+    display: none;
   }
 
   .closeButton {
@@ -80,21 +83,23 @@
     margin: 25px 0 45px;
   }
 
-  @media (width <= 750px) {
+  @variant md {
     .exerciseTop {
-      margin: 25px 0 30px;
+      margin: 32px 0 42px;
     }
   }
 
-  @media (width <= 480px) {
+  @variant sm {
     .exerciseCategory {
-      display: none;
+      display: block;
     }
   }
 
-  @media (width >= 751px) and (height <= 850px) {
-    .exerciseTop {
-      margin: 20px 0 24px;
+  @variant md {
+    @variant compact-height {
+      .exerciseTop {
+        margin: 20px 0 24px;
+      }
     }
   }
 }

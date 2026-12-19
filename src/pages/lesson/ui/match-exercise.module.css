@@ -1,3 +1,5 @@
+@reference "#src/app/styles/global.css";
+
 @layer components {
   .matchInstruction {
     text-align: center;
@@ -26,30 +28,31 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 4px;
     flex-wrap: wrap;
+    padding: 8px;
   }
 
   .circleDot {
-    height: 17px;
-    width: 17px;
+    height: 13px;
+    width: 13px;
     border: 2px solid var(--sage-700);
     border-radius: 50%;
   }
 
-  @media (width <= 480px) {
-    .circleOptions {
-      grid-template-columns: repeat(3, 1fr);
-    }
+  .circleOptions {
+    grid-template-columns: repeat(3, 1fr);
+  }
 
+  @variant sm {
     .circles {
-      gap: 4px;
-      padding: 8px;
+      gap: 7px;
+      padding: 0;
     }
 
     .circleDot {
-      width: 13px;
-      height: 13px;
+      width: 17px;
+      height: 17px;
     }
   }
 }

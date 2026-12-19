@@ -1,3 +1,5 @@
+@reference "#src/app/styles/global.css";
+
 @layer components {
   .pictureDescription {
     color: var(--sage-500);
@@ -28,7 +30,7 @@
 
   .pictureIcon {
     flex: none;
-    font-size: 45px;
+    font-size: 32px;
     line-height: 1;
   }
 
@@ -39,13 +41,13 @@
     overflow-wrap: anywhere;
   }
 
-  @media (width <= 480px) {
-    .pictures {
-      grid-template-columns: repeat(3, 1fr);
-    }
+  .pictures {
+    grid-template-columns: repeat(3, 1fr);
+  }
 
+  @variant sm {
     .pictureIcon {
-      font-size: 32px;
+      font-size: 45px;
     }
   }
 }

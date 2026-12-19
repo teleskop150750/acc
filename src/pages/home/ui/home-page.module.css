@@ -1,3 +1,5 @@
+@reference "#src/app/styles/global.css";
+
 @layer components {
   .overline {
     font-size: 11px;
@@ -10,7 +12,7 @@
     font-family: var(--font-heading);
     letter-spacing: -1.8px;
     font-weight: 500;
-    font-size: 34px;
+    font-size: 30px;
     margin: 9px 0 6px;
   }
 
@@ -38,7 +40,7 @@
 
   .lessonGrid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 16px;
   }
 
@@ -55,19 +57,19 @@
     color: var(--peach-500);
   }
 
-  @media (width <= 750px) {
+  @variant sm {
     .lessonGrid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-  }
-
-  @media (width <= 480px) {
-    .lessonGrid {
-      grid-template-columns: 1fr;
-    }
 
     .sectionTitle {
-      font-size: 30px;
+      font-size: 34px;
+    }
+  }
+
+  @variant lg {
+    .lessonGrid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 }

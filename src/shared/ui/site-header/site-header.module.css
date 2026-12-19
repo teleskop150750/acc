@@ -1,6 +1,8 @@
+@reference "#src/app/styles/global.css";
+
 @layer components {
   .root {
-    height: 88px;
+    height: 72px;
     border-bottom: 1px solid var(--border-muted);
     background: var(--surface-soft);
   }
@@ -9,7 +11,7 @@
     max-width: 1220px;
     height: 100%;
     margin: auto;
-    padding: 0 34px;
+    padding: 0 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -39,7 +41,7 @@
   }
 
   .note {
-    display: flex;
+    display: none;
     align-items: center;
     gap: 8px;
     color: var(--sage-500);
@@ -50,23 +52,26 @@
     color: var(--peach-500);
   }
 
-  @media (width <= 750px) {
-    .inner {
-      padding: 0 20px;
-    }
-
+  @variant md {
     .root {
-      height: 72px;
+      height: 88px;
     }
 
     .note {
-      display: none;
+      display: flex;
     }
+
+    .inner {
+      padding: 0 34px;
+    }
+
   }
 
-  @media (width >= 751px) and (height <= 850px) {
-    .root {
-      height: 68px;
+  @variant md {
+    @variant compact-height {
+      .root {
+        height: 68px;
+      }
     }
   }
 }

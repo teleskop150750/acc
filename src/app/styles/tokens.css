@@ -1,3 +1,5 @@
+@custom-variant compact-height (@media (height <= 850px));
+
 :root {
   /* Брендовая палитра: примитивы */
   --forest-950: #253b33;
