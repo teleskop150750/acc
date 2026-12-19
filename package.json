@@ -1,0 +1,31 @@
+{
+  "name": "speech-lessons",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev --host 0.0.0.0",
+    "build": "tsc -b && vp build",
+    "preview": "vp preview --host 0.0.0.0",
+    "test": "vp test run"
+  },
+  "dependencies": {
+    "@tanstack/react-router": "^1.171.0",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.1.2",
+    "vite": "catalog:",
+    "vite-plugin-pwa": "^2.0.0",
+    "vite-plus": "catalog:"
+  },
+  "packageManager": "pnpm@12.30.1"
+}
