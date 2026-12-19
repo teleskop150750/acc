@@ -1,0 +1,6 @@
+# pnpm
+/pnpm-@ui-sdk+core-ui-sdk
+/react-router
+/router-plugin
+/router-query
+# pnpm end
