@@ -18,22 +18,24 @@
     gap: 10px;
     font-weight: 600;
     color: var(--sage-700);
-    font-size: 15px;
+    font-size: 1rem;
+    min-height: 48px;
   }
 
   .exerciseCategory {
-    font-size: 14px;
+    font-size: 1rem;
+    font-weight: 500;
     color: var(--sage-500);
     display: none;
   }
 
   .closeButton {
-    border: 1px solid var(--border-soft);
+    border: 2px solid var(--sage-200);
     background: var(--surface);
     color: var(--sage-700);
     border-radius: 50%;
-    height: 42px;
-    width: 42px;
+    height: 48px;
+    width: 48px;
     display: grid;
     place-items: center;
   }
@@ -41,7 +43,7 @@
   .progressMeta {
     display: flex;
     justify-content: space-between;
-    font-size: 14px;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--sage-700);
     margin-bottom: 13px;
@@ -49,16 +51,16 @@
 
   .progressHint {
     color: var(--sage-400);
-    font-weight: 400;
+    font-weight: 500;
   }
 
   .muted {
     color: var(--sage-400);
-    font-weight: 400;
+    font-weight: 500;
   }
 
   .progressTrack {
-    height: 7px;
+    height: 10px;
     border-radius: 10px;
     background: var(--border-soft);
     margin-bottom: 25px;
@@ -78,7 +80,8 @@
     align-items: center;
     gap: 8px;
     color: var(--sage-400);
-    font-size: 13px;
+    font-size: 1rem;
+    font-weight: 500;
     justify-content: center;
     margin: 25px 0 45px;
   }

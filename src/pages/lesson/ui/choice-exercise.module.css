@@ -1,11 +1,11 @@
 @layer components {
   .iconSound {
-    border: 1px solid var(--border-soft);
+    border: 2px solid var(--sage-200);
     background: var(--surface);
     color: var(--sage-700);
     border-radius: 50%;
-    height: 42px;
-    width: 42px;
+    height: 48px;
+    width: 48px;
     display: grid;
     place-items: center;
     flex-shrink: 0;

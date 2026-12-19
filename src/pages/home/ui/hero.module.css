@@ -13,8 +13,8 @@
   }
 
   .eyebrow {
-    font-size: 11px;
-    letter-spacing: 1.6px;
+    font-size: 0.9375rem;
+    letter-spacing: 0.04em;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -56,10 +56,17 @@
     align-items: center;
     gap: 15px;
     margin-top: 27px;
-    color: var(--forest-800);
+    color: var(--primary-foreground);
+    background: var(--primary);
     font-weight: 700;
-    border-bottom: 1px solid var(--sage-300);
-    padding-bottom: 7px;
+    font-size: 1.125rem;
+    border-radius: var(--button-radius);
+    min-height: 54px;
+    padding: 12px 20px;
+  }
+
+  .link:hover {
+    background: var(--primary-hover);
   }
 
   .art {
@@ -213,5 +220,4 @@
       width: unset;
     }
   }
-
 }

@@ -22,8 +22,8 @@
   }
 
   .overline {
-    font-size: 11px;
-    letter-spacing: 1.6px;
+    font-size: 0.9375rem;
+    letter-spacing: 0.04em;
     font-weight: 700;
     color: var(--muted-foreground);
   }
@@ -61,6 +61,7 @@
     justify-content: center;
     gap: 12px;
     font-weight: 700;
+    font-size: 1.125rem;
   }
 
   .button--primary {
@@ -75,6 +76,12 @@
   .button--secondary {
     background: var(--button-secondary-bg);
     color: var(--button-secondary-fg);
+    border: 2px solid var(--sage-200);
+  }
+
+  .button--secondary:hover {
+    background: var(--sage-100);
+    border-color: var(--sage-700);
   }
 
   @variant sm {

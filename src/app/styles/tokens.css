@@ -5,16 +5,16 @@
   --forest-950: #253b33;
   --forest-800: #315d4c;
   --forest-700: #416d53;
-  --sage-700: #678773;
-  --sage-500: #83968a;
-  --sage-400: #99a79b;
+  --sage-700: #365b48;
+  --sage-500: #486453;
+  --sage-400: #506658;
   --sage-300: #aec1b4;
-  --sage-200: #d5e0d4;
+  --sage-200: #748d7a;
   --sage-100: #e9f2e8;
   --sage-50: #f3f7f1;
   --paper: #f8f8f3;
   --white: #fff;
-  --peach-700: #a76b4e;
+  --peach-700: #8a472f;
   --peach-600: #c78763;
   --peach-500: #c68f70;
   --peach-100: #f2ded0;
@@ -25,8 +25,8 @@
   --sky-50: #e8eff3;
   --gold-500: #c2a462;
   --gold-50: #f7f0dd;
-  --amber-600: #d48748;
-  --border-soft: #e3e9e1;
+  --amber-600: #98501e;
+  --border-soft: #a8b8aa;
 
   /* Типографика */
   --font-body: "DM Sans", Arial, sans-serif;
@@ -61,19 +61,19 @@
   --foreground: var(--forest-950);
   --surface: var(--white);
   --surface-soft: #fbfcf8;
-  --border: #e4eae2;
-  --border-muted: #e7eae1;
+  --border: #a8b8aa;
+  --border-muted: #b7c5b8;
   --muted: var(--sage-100);
-  --muted-foreground: #75877a;
+  --muted-foreground: #506658;
   --primary: #315f49;
   --primary-hover: #244d3b;
   --primary-foreground: var(--white);
   --secondary: #eff4ee;
-  --secondary-foreground: #4e705d;
+  --secondary-foreground: #365b48;
   --accent: #edf4ec;
   --accent-foreground: var(--sage-700);
   --ring: var(--amber-600);
-  --success: #4b8560;
+  --success: #28603d;
   --destructive: var(--peach-700);
 
   /* Иллюстрации карточек: по одному фону и цвету знака на вариант */

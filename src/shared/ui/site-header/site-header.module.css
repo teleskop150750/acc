@@ -2,14 +2,14 @@
 
 @layer components {
   .root {
-    height: 72px;
+    min-height: 72px;
     border-bottom: 1px solid var(--border-muted);
     background: var(--surface-soft);
   }
 
   .inner {
     max-width: 1220px;
-    height: 100%;
+    min-height: inherit;
     margin: auto;
     padding: 0 20px;
     display: flex;
@@ -45,7 +45,8 @@
     align-items: center;
     gap: 8px;
     color: var(--sage-500);
-    font-size: 14px;
+    font-size: 1rem;
+    font-weight: 500;
   }
 
   .noteIcon {
@@ -54,7 +55,7 @@
 
   @variant md {
     .root {
-      height: 88px;
+      min-height: 88px;
     }
 
     .note {
@@ -64,13 +65,12 @@
     .inner {
       padding: 0 34px;
     }
-
   }
 
   @variant md {
     @variant compact-height {
       .root {
-        height: 68px;
+        min-height: 68px;
       }
     }
   }

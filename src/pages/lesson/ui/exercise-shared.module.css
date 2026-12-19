@@ -15,9 +15,9 @@
 
   .wordCaption {
     color: var(--sage-400);
-    font-size: 11px;
+    font-size: 0.9375rem;
     font-weight: 700;
-    letter-spacing: 1.4px;
+    letter-spacing: 0.04em;
   }
 
   .bigWord {
@@ -33,19 +33,21 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    border: 1px solid var(--sage-200);
+    border: 2px solid var(--sage-200);
     background: var(--surface);
     color: var(--forest-700);
     border-radius: 10px;
     padding: 13px 20px;
     font-weight: 700;
+    font-size: 1.125rem;
     min-height: 52px;
   }
 
   .panelNote {
     color: var(--sage-500);
     margin: 0;
-    font-size: 15px;
+    font-size: 1rem;
+    font-weight: 500;
   }
 
   .options {
@@ -57,16 +59,17 @@
 
   .option {
     min-height: 74px;
-    border: 1px solid var(--sage-200);
+    border: 2px solid var(--sage-200);
     border-radius: 12px;
     background: var(--surface);
     color: var(--forest-800);
-    font-size: 22px;
+    font-size: 1.375rem;
+    font-weight: 600;
     padding: 15px;
   }
 
   .option:disabled {
-    opacity: 0.45;
+    opacity: 0.7;
     cursor: default;
   }
 
