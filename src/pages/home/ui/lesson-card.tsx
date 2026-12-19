@@ -1,6 +1,6 @@
 import lessonCard from "./lesson-card.module.css";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 import type { Lesson } from "#src/entities/lesson";
 import type { Progress } from "#src/entities/progress";
 
@@ -50,7 +50,7 @@ export function LessonCard({
               : `${lesson.steps.length} заданий`}
         </span>
         <span className={lessonCard.arrow}>
-          <ArrowRight size={19} />
+          <ArrowRightIcon size={19} />
         </span>
       </div>
     </Link>

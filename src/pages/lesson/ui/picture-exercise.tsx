@@ -3,7 +3,7 @@ import pictureExercise from "./picture-exercise.module.css";
 import type { Step } from "#src/entities/lesson";
 import { Button } from "@ui-sdk/react/button";
 import { play } from "#src/shared/lib/audio";
-import { Volume2 } from "lucide-react";
+import { Volume2Icon } from "lucide-react";
 
 const pictures: Record<string, string> = { Чашка: "☕", Дом: "🏠", Солнце: "☀️", Цветы: "🌷" };
 
@@ -20,7 +20,7 @@ export function PictureExercise({
     <>
       <div className={pictureExercise.picturePrompt}>
         <Button className={exerciseShared.soundButton} onClick={() => play(step.display)}>
-          <Volume2 size={23} /> Послушать слово
+          <Volume2Icon size={23} /> Послушать слово
         </Button>
         <p className={pictureExercise.pictureDescription}>Найдите картинку</p>
       </div>

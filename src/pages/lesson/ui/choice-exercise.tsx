@@ -3,7 +3,7 @@ import choiceExercise from "./choice-exercise.module.css";
 import type { Step } from "#src/entities/lesson";
 import { Button } from "@ui-sdk/react/button";
 import { play } from "#src/shared/lib/audio";
-import { Volume2 } from "lucide-react";
+import { Volume2Icon } from "lucide-react";
 
 export function ChoiceExercise({
   step,
@@ -23,7 +23,7 @@ export function ChoiceExercise({
           onClick={() => play(step.display)}
           aria-label="Прослушать предложение"
         >
-          <Volume2 size={23} />
+          <Volume2Icon size={23} />
         </Button>
       </div>
       <div className={exerciseShared.options}>

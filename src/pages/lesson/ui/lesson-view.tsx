@@ -4,7 +4,7 @@ import { LessonFinish } from "./lesson-finish";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Button } from "@ui-sdk/react/button";
-import { ArrowLeft, Heart, X } from "lucide-react";
+import { ArrowLeftIcon, HeartIcon, XIcon } from "lucide-react";
 import { Header } from "#src/shared/ui/site-header";
 import { stopPlaying } from "#src/shared/lib/audio";
 import type { Lesson } from "#src/entities/lesson";
@@ -52,7 +52,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
       <main className={`${lessonView.root} ${layout.wrap}`}>
         <div className={lessonView.exerciseTop}>
           <Link to="/" className={lessonView.backLink}>
-            <ArrowLeft size={20} /> Все занятия
+            <ArrowLeftIcon size={20} /> Все занятия
           </Link>
           <span className={lessonView.exerciseCategory}>{lesson.title}</span>
           <Button
@@ -60,7 +60,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
             onClick={() => navigate({ to: "/" })}
             aria-label="Выйти из занятия"
           >
-            <X size={21} />
+            <XIcon size={21} />
           </Button>
         </div>
         {finished ? (
@@ -88,7 +88,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
               last={index === lesson.steps.length - 1}
             />
             <p className={lessonView.bottomNote}>
-              <Heart size={16} /> Отдыхайте, когда нужно. Можно вернуться позже.
+              <HeartIcon size={16} /> Отдыхайте, когда нужно. Можно вернуться позже.
             </p>
           </>
         )}

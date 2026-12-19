@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { Button } from "@ui-sdk/react/button";
-import { Heart, House, RotateCcw } from "lucide-react";
+import { HeartIcon, HouseIcon, RotateCcwIcon } from "lucide-react";
 import lessonFinish from "./lesson-finish.module.css";
 
 export function LessonFinish({ restart }: { restart: () => void }) {
   return (
     <section className={lessonFinish.root}>
       <span className={lessonFinish.icon}>
-        <Heart size={40} fill="currentColor" />
+        <HeartIcon size={40} fill="currentColor" />
       </span>
       <span className={lessonFinish.overline}>ЗАНЯТИЕ ЗАВЕРШЕНО</span>
       <h1 className={lessonFinish.title}>Вы молодцы!</h1>
@@ -16,13 +16,13 @@ export function LessonFinish({ restart }: { restart: () => void }) {
       </p>
       <div className={lessonFinish.actions}>
         <Link className={`${lessonFinish.button} ${lessonFinish["button--primary"]}`} to="/">
-          <House size={20} /> К занятиям
+          <HouseIcon size={20} /> К занятиям
         </Link>
         <Button
           className={`${lessonFinish.button} ${lessonFinish["button--secondary"]}`}
           onClick={restart}
         >
-          <RotateCcw size={19} /> Начать заново
+          <RotateCcwIcon size={19} /> Начать заново
         </Button>
       </div>
     </section>

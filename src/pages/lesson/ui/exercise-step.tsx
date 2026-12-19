@@ -1,6 +1,12 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@ui-sdk/react/button";
-import { Check, ChevronRight, CircleHelp, Pause, Volume2 } from "lucide-react";
+import {
+  CheckIcon,
+  ChevronRightIcon,
+  CircleHelpIcon,
+  PauseIcon,
+  Volume2Icon,
+} from "lucide-react";
 import { play } from "#src/shared/lib/audio";
 import type { Lesson, Step } from "#src/entities/lesson";
 import exerciseStep from "./exercise-step.module.css";
@@ -23,7 +29,7 @@ function StepLabel({ children }: { children: ReactNode }) {
 function ListenButton({ instruction }: { instruction: string }) {
   return (
     <Button className={exerciseStep.listenButton} onClick={() => play(instruction)}>
-      <Volume2 size={19} /> Инструкция
+      <Volume2Icon size={19} /> Инструкция
     </Button>
   );
 }
@@ -39,7 +45,7 @@ function Feedback({ state, onShowHint }: { state: FeedbackState; onShowHint: () 
         <p
           className={`${exerciseStep.feedbackMessage} ${exerciseStep["feedbackMessage--correct"]}`}
         >
-          <Check size={20} /> Верно! Отлично.
+          <CheckIcon size={20} /> Верно! Отлично.
         </p>
       ) : state === "wrong" ? (
         <p className={`${exerciseStep.feedbackMessage} ${exerciseStep["feedbackMessage--wrong"]}`}>
@@ -50,7 +56,7 @@ function Feedback({ state, onShowHint }: { state: FeedbackState; onShowHint: () 
       )}
       {state !== "correct" && (
         <Button className={exerciseStep.hintButton} onClick={onShowHint}>
-          <CircleHelp size={19} /> Подсказка
+          <CircleHelpIcon size={19} /> Подсказка
         </Button>
       )}
     </div>
@@ -71,11 +77,11 @@ function Actions({
   return (
     <div className={exerciseStep.actions}>
       <span className={exerciseStep.actionHelp}>
-        <Pause size={17} /> Можно сделать паузу
+        <PauseIcon size={17} /> Можно сделать паузу
       </span>
       <Button className={exerciseStep.nextButton} onClick={onNext}>
         {last ? "Завершить" : feedback === "correct" || !isQuiz ? "Далее" : "Пропустить"}{" "}
-        <ChevronRight size={22} />
+        <ChevronRightIcon size={22} />
       </Button>
     </div>
   );

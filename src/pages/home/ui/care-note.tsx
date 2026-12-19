@@ -1,11 +1,11 @@
 import careNote from "./care-note.module.css";
-import { Heart } from "lucide-react";
+import { HeartIcon } from "lucide-react";
 
 export function CareNote() {
   return (
     <section className={careNote.root}>
       <span className={careNote.icon}>
-        <Heart size={23} />
+        <HeartIcon size={23} />
       </span>
       <div>
         <h3 className={careNote.title}>Самое главное — быть рядом</h3>

@@ -1,5 +1,5 @@
 import hero from "./hero.module.css";
-import { ArrowRight, Heart } from "lucide-react";
+import { ArrowRightIcon, HeartIcon } from "lucide-react";
 
 export function Hero() {
   return (
@@ -18,7 +18,7 @@ export function Hero() {
           удобном темпе.
         </p>
         <a className={hero.link} href="#lessons">
-          Выбрать занятие <ArrowRight size={19} />
+          Выбрать занятие <ArrowRightIcon size={19} />
         </a>
       </div>
       <div className={hero.art} aria-hidden="true">
@@ -30,7 +30,7 @@ export function Hero() {
             <span className={`${hero.artLines} ${hero["artLines--short"]}`} />
           </div>
           <span className={hero.artHeart}>
-            <Heart className={hero.artHeartIcon} fill="currentColor" size={27} />
+            <HeartIcon className={hero.artHeartIcon} fill="currentColor" size={27} />
           </span>
           <span className={hero.artSpark}>✦</span>
         </div>
