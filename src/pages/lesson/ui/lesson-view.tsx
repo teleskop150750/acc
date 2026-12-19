@@ -1,4 +1,4 @@
-import styles from "./lesson-view.module.css";
+import lessonView from "./lesson-view.module.css";
 import layout from "#src/shared/ui/layout/layout.module.css";
 import { LessonFinish } from "./lesson-finish";
 import { useEffect, useState } from "react";
@@ -49,14 +49,14 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
   return (
     <>
       <Header />
-      <main className={`${styles["exercise"]} ${layout["wrap"]}`}>
-        <div className={styles["exercise-top"]}>
-          <Link to="/" className={styles["back-link"]}>
+      <main className={`${lessonView.root} ${layout.wrap}`}>
+        <div className={lessonView.exerciseTop}>
+          <Link to="/" className={lessonView.backLink}>
             <ArrowLeft size={20} /> Все занятия
           </Link>
-          <span className={styles["exercise-category"]}>{lesson.title}</span>
+          <span className={lessonView.exerciseCategory}>{lesson.title}</span>
           <Button
-            className={styles["close-button"]}
+            className={lessonView.closeButton}
             onClick={() => navigate({ to: "/" })}
             aria-label="Выйти из занятия"
           >
@@ -67,27 +67,27 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
           <LessonFinish restart={restart} />
         ) : (
           <>
-            <div className={styles["progress-meta"]}>
+            <div className={lessonView.progressMeta}>
               <span>
                 Задание {index + 1}{" "}
-                <span className={styles["muted"]}>из {lesson.steps.length}</span>
+                <span className={lessonView.muted}>из {lesson.steps.length}</span>
               </span>
-              <span className={styles["progress-hint"]}>Не торопитесь</span>
+              <span className={lessonView.progressHint}>Не торопитесь</span>
             </div>
-            <div className={styles["progress-track"]}>
+            <div className={lessonView.progressTrack}>
               <span
-                className={styles["progress-fill"]}
+                className={lessonView.progressFill}
                 style={{ width: `${((index + 1) / lesson.steps.length) * 100}%` }}
               />
             </div>
-            <ExerciseStep
+            <ExerciseStep.Root
               key={`${lesson.id}-${index}`}
               lesson={lesson}
               step={step}
               onNext={next}
               last={index === lesson.steps.length - 1}
             />
-            <p className={styles["bottom-note"]}>
+            <p className={lessonView.bottomNote}>
               <Heart size={16} /> Отдыхайте, когда нужно. Можно вернуться позже.
             </p>
           </>

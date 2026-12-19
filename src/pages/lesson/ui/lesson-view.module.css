@@ -1,16 +1,16 @@
 @layer components {
-  .exercise {
+  .root {
     max-width: 1000px;
   }
 
-  .exercise-top {
+  .exerciseTop {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin: 32px 0 42px;
   }
 
-  .back-link {
+  .backLink {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -19,12 +19,12 @@
     font-size: 15px;
   }
 
-  .exercise-category {
+  .exerciseCategory {
     font-size: 14px;
     color: var(--color-palette-87968a);
   }
 
-  .close-button {
+  .closeButton {
     border: 1px solid var(--color-palette-e3e9e1);
     background: var(--color-surface);
     color: var(--color-palette-6b8273);
@@ -35,7 +35,7 @@
     place-items: center;
   }
 
-  .progress-meta {
+  .progressMeta {
     display: flex;
     justify-content: space-between;
     font-size: 14px;
@@ -44,7 +44,7 @@
     margin-bottom: 13px;
   }
 
-  .progress-hint {
+  .progressHint {
     color: var(--color-palette-9ba99e);
     font-weight: 400;
   }
@@ -54,7 +54,7 @@
     font-weight: 400;
   }
 
-  .progress-track {
+  .progressTrack {
     height: 7px;
     border-radius: 10px;
     background: var(--color-palette-e4ebe2);
@@ -62,7 +62,7 @@
     overflow: hidden;
   }
 
-  .progress-fill {
+  .progressFill {
     height: 100%;
     display: block;
     border-radius: 10px;
@@ -70,7 +70,7 @@
     transition: width 0.2s;
   }
 
-  .bottom-note {
+  .bottomNote {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -81,19 +81,19 @@
   }
 
   @media (width <= 750px) {
-    .exercise-top {
+    .exerciseTop {
       margin: 25px 0 30px;
     }
   }
 
   @media (width <= 480px) {
-    .exercise-category {
+    .exerciseCategory {
       display: none;
     }
   }
 
   @media (width >= 751px) and (height <= 850px) {
-    .exercise-top {
+    .exerciseTop {
       margin: 20px 0 24px;
     }
   }

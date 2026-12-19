@@ -1,5 +1,5 @@
-import shared from "./exercise-shared.module.css";
-import styles from "./match-exercise.module.css";
+import exerciseShared from "./exercise-shared.module.css";
+import matchExercise from "./match-exercise.module.css";
 import type { Step } from "#src/entities/lesson";
 import { Button } from "@ui-sdk/react/button";
 import { play } from "#src/shared/lib/audio";
@@ -17,11 +17,11 @@ export function MatchExercise({
   const [selectedNumber, setSelectedNumber] = useState(false);
   return (
     <>
-      <p className={styles["match-instruction"]}>
+      <p className={matchExercise.matchInstruction}>
         {selectedNumber ? "Теперь выберите группу кружков" : "Сначала нажмите на цифру"}
       </p>
       <Button
-        className={`${styles["number-button"]} ${selectedNumber ? styles["number-selected"] : ""}`}
+        className={`${matchExercise.numberButton} ${selectedNumber ? matchExercise["numberButton--selected"] : ""}`}
         onClick={() => {
           setSelectedNumber(true);
           play("Теперь выберите кружки.");
@@ -29,17 +29,17 @@ export function MatchExercise({
       >
         {step.display}
       </Button>
-      <div className={`${shared["options"]} ${styles["circle-options"]}`}>
+      <div className={`${exerciseShared.options} ${matchExercise.circleOptions}`}>
         {step.options?.map((option) => (
           <Button
             key={option}
             disabled={!selectedNumber}
             aria-label={`${option} кружков`}
-            className={`${shared.option} ${styles.circles} ${hint && option === step.answer ? shared.hinted : ""}`}
+            className={`${exerciseShared.option} ${matchExercise.circles} ${hint && option === step.answer ? exerciseShared["option--hinted"] : ""}`}
             onClick={() => answer(option)}
           >
             {Array.from({ length: Number(option) }, (_, i) => (
-              <span className={styles["circle-dot"]} key={i} />
+              <span className={matchExercise.circleDot} key={i} />
             ))}
           </Button>
         ))}

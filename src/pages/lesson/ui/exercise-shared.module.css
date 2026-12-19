@@ -1,5 +1,5 @@
 @layer components {
-  .word-panel {
+  .wordPanel {
     background: var(--color-palette-f3f7f1);
     border-radius: 15px;
     min-height: 240px;
@@ -11,14 +11,14 @@
     text-align: center;
   }
 
-  .word-caption {
+  .wordCaption {
     color: var(--color-palette-94a99a);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.4px;
   }
 
-  .big-word {
+  .bigWord {
     font-family: var(--font-heading);
     font-size: clamp(32px, 4vw, 46px);
     line-height: 1.4;
@@ -26,7 +26,7 @@
     overflow-wrap: anywhere;
   }
 
-  .sound-button {
+  .soundButton {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -40,7 +40,7 @@
     min-height: 52px;
   }
 
-  .panel-note {
+  .panelNote {
     color: var(--color-palette-83968a);
     margin: 0;
     font-size: 15px;
@@ -73,13 +73,13 @@
     background: var(--color-palette-eef6ed);
   }
 
-  .option.hinted {
+  .option.option--hinted {
     border-color: var(--color-palette-82a98d);
     background: var(--color-palette-eef6ed);
   }
 
   @media (width <= 750px) {
-    .word-panel {
+    .wordPanel {
       min-height: 200px;
     }
   }
@@ -91,7 +91,7 @@
   }
 
   @media (width >= 751px) and (height <= 850px) {
-    .word-panel {
+    .wordPanel {
       min-height: 190px;
     }
   }

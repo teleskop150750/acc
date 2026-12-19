@@ -1,5 +1,5 @@
 @layer components {
-  .care-note {
+  .root {
     display: flex;
     gap: 18px;
     align-items: center;
@@ -10,7 +10,7 @@
     margin: 32px 0;
   }
 
-  .care-icon {
+  .icon {
     width: 48px;
     height: 48px;
     display: grid;
@@ -21,14 +21,14 @@
     flex-shrink: 0;
   }
 
-  .care-title {
+  .title {
     font-family: var(--font-heading);
     font-size: 18px;
     font-weight: 500;
     margin: 0 0 6px;
   }
 
-  .care-description {
+  .description {
     font-size: 14px;
     color: var(--color-palette-75877a);
     margin: 0;

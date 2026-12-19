@@ -1,10 +1,10 @@
 @layer components {
-  .match-instruction {
+  .matchInstruction {
     text-align: center;
     color: var(--color-palette-82958a);
   }
 
-  .number-button {
+  .numberButton {
     display: block;
     margin: 10px auto 20px;
     border: 2px solid var(--color-palette-d8e6d9);
@@ -17,7 +17,7 @@
     height: 90px;
   }
 
-  .number-selected {
+  .numberButton--selected {
     background: var(--color-palette-e9f2e8);
     border-color: var(--color-palette-84a88c);
   }
@@ -30,7 +30,7 @@
     flex-wrap: wrap;
   }
 
-  .circle-dot {
+  .circleDot {
     height: 17px;
     width: 17px;
     border: 2px solid var(--color-palette-668b72);
@@ -38,7 +38,7 @@
   }
 
   @media (width <= 480px) {
-    .circle-options {
+    .circleOptions {
       grid-template-columns: repeat(3, 1fr);
     }
 
@@ -47,7 +47,7 @@
       padding: 8px;
     }
 
-    .circle-dot {
+    .circleDot {
       width: 13px;
       height: 13px;
     }

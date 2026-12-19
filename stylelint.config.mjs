@@ -21,6 +21,7 @@ export default {
     {
       files: ["src/**/*.module.css"],
       rules: {
+        "selector-class-pattern": "^[a-z][A-Za-z0-9]*(?:--[a-z][A-Za-z0-9]*)?$",
         "selector-max-type": 0,
         "color-no-hex": true,
         "color-named": "never",

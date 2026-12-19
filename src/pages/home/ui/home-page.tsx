@@ -1,4 +1,4 @@
-import styles from "./home-page.module.css";
+import homePage from "./home-page.module.css";
 import layout from "#src/shared/ui/layout/layout.module.css";
 import { LessonCard } from "./lesson-card";
 import { useState } from "react";
@@ -13,20 +13,20 @@ export function HomePage() {
   return (
     <>
       <Header />
-      <main className={layout["wrap"]}>
+      <main className={layout.wrap}>
         <Hero />
-        <section id="lessons" className={styles["lessons-section"]}>
-          <div className={styles["section-heading"]}>
+        <section id="lessons" className={homePage.lessonsSection}>
+          <div className={homePage.sectionHeading}>
             <div>
-              <span className={styles["overline"]}>ВАШИ ЗАНЯТИЯ</span>
-              <h2 className={styles["section-title"]}>С чего начнём?</h2>
-              <p className={styles["section-description"]}>
+              <span className={homePage.overline}>ВАШИ ЗАНЯТИЯ</span>
+              <h2 className={homePage.sectionTitle}>С чего начнём?</h2>
+              <p className={homePage.sectionDescription}>
                 Выберите то, что хочется попробовать сегодня.
               </p>
             </div>
-            <span className={styles["count-label"]}>{lessons.length} занятий</span>
+            <span className={homePage.countLabel}>{lessons.length} занятий</span>
           </div>
-          <div className={styles["lesson-grid"]}>
+          <div className={homePage.lessonGrid}>
             {lessons.map((lesson, i) => (
               <LessonCard key={lesson.id} lesson={lesson} i={i} progress={progress} />
             ))}
@@ -34,8 +34,8 @@ export function HomePage() {
         </section>
         <CareNote />
       </main>
-      <footer className={`${styles["footer"]} ${layout["wrap"]}`}>
-        С заботой о каждом слове <span className={styles["footer-mark"]}>✳</span>
+      <footer className={`${homePage.footer} ${layout.wrap}`}>
+        С заботой о каждом слове <span className={homePage.footerMark}>✳</span>
       </footer>
     </>
   );

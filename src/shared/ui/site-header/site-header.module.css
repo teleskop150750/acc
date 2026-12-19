@@ -1,11 +1,11 @@
 @layer components {
-  .header {
+  .root {
     height: 88px;
     border-bottom: 1px solid var(--color-palette-e7eae1);
     background: var(--color-palette-fbfcf8);
   }
 
-  .header-inner {
+  .inner {
     max-width: 1220px;
     height: 100%;
     margin: auto;
@@ -24,7 +24,7 @@
     letter-spacing: -1.3px;
   }
 
-  .logo-mark {
+  .logoMark {
     width: 37px;
     height: 37px;
     background: var(--color-palette-325d4b);
@@ -34,11 +34,11 @@
     color: var(--color-surface);
   }
 
-  .logo-dot {
+  .logoDot {
     color: var(--color-palette-d39a67);
   }
 
-  .header-note {
+  .note {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -46,26 +46,26 @@
     font-size: 14px;
   }
 
-  .header-note-icon {
+  .noteIcon {
     color: var(--color-palette-c48a63);
   }
 
   @media (width <= 750px) {
-    .header-inner {
+    .inner {
       padding: 0 20px;
     }
 
-    .header {
+    .root {
       height: 72px;
     }
 
-    .header-note {
+    .note {
       display: none;
     }
   }
 
   @media (width >= 751px) and (height <= 850px) {
-    .header {
+    .root {
       height: 68px;
     }
   }

@@ -1,38 +1,38 @@
-import styles from "./hero.module.css";
+import hero from "./hero.module.css";
 import { ArrowRight, Heart } from "lucide-react";
 
 export function Hero() {
   return (
-    <section className={styles["hero"]}>
-      <div className={styles["hero-copy"]}>
-        <span className={styles["eyebrow"]}>
-          <span className={styles["eyebrow-dot"]} /> НЕБОЛЬШИЕ ШАГИ КАЖДЫЙ ДЕНЬ
+    <section className={hero.root}>
+      <div className={hero.copy}>
+        <span className={hero.eyebrow}>
+          <span className={hero.eyebrowDot} /> НЕБОЛЬШИЕ ШАГИ КАЖДЫЙ ДЕНЬ
         </span>
-        <h1 className={styles["hero-title"]}>
+        <h1 className={hero.title}>
           Слова возвращаются
           <br />
-          <em className={styles["hero-emphasis"]}>с теплом и заботой.</em>
+          <em className={hero.emphasis}>с теплом и заботой.</em>
         </h1>
-        <p className={styles["hero-description"]}>
+        <p className={hero.description}>
           Спокойные занятия для речи, которые можно проходить вместе с близкими. Без спешки, в
           удобном темпе.
         </p>
-        <a className={styles["hero-link"]} href="#lessons">
+        <a className={hero.link} href="#lessons">
           Выбрать занятие <ArrowRight size={19} />
         </a>
       </div>
-      <div className={styles["hero-art"]} aria-hidden="true">
-        <div className={styles["art-circle"]}>
-          <div className={styles["art-card"]}>
-            <span className={styles["art-sun"]}>✳</span>
-            <span className={styles["art-word"]}>слово</span>
-            <span className={styles["art-lines"]} />
-            <span className={`${styles["art-lines"]} ${styles["short"]}`} />
+      <div className={hero.art} aria-hidden="true">
+        <div className={hero.artCircle}>
+          <div className={hero.artCard}>
+            <span className={hero.artSun}>✳</span>
+            <span className={hero.artWord}>слово</span>
+            <span className={hero.artLines} />
+            <span className={`${hero.artLines} ${hero["artLines--short"]}`} />
           </div>
-          <span className={styles["art-heart"]}>
-            <Heart className={styles["art-heart-icon"]} fill="currentColor" size={27} />
+          <span className={hero.artHeart}>
+            <Heart className={hero.artHeartIcon} fill="currentColor" size={27} />
           </span>
-          <span className={styles["art-spark"]}>✦</span>
+          <span className={hero.artSpark}>✦</span>
         </div>
       </div>
     </section>

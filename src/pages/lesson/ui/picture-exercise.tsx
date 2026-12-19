@@ -1,5 +1,5 @@
-import shared from "./exercise-shared.module.css";
-import styles from "./picture-exercise.module.css";
+import exerciseShared from "./exercise-shared.module.css";
+import pictureExercise from "./picture-exercise.module.css";
 import type { Step } from "#src/entities/lesson";
 import { Button } from "@ui-sdk/react/button";
 import { play } from "#src/shared/lib/audio";
@@ -18,24 +18,24 @@ export function PictureExercise({
 }) {
   return (
     <>
-      <div className={styles["picture-prompt"]}>
-        <Button className={shared["sound-button"]} onClick={() => play(step.display)}>
+      <div className={pictureExercise.picturePrompt}>
+        <Button className={exerciseShared.soundButton} onClick={() => play(step.display)}>
           <Volume2 size={23} /> Послушать слово
         </Button>
-        <p className={styles["picture-description"]}>Найдите картинку</p>
+        <p className={pictureExercise.pictureDescription}>Найдите картинку</p>
       </div>
-      <div className={`${shared["options"]} ${styles["pictures"]}`}>
+      <div className={`${exerciseShared.options} ${pictureExercise.pictures}`}>
         {step.options?.map((option) => (
           <Button
             key={option}
             aria-label={option}
-            className={`${shared.option} ${styles["picture-option"]} ${hint && option === step.answer ? shared.hinted : ""}`}
+            className={`${exerciseShared.option} ${pictureExercise.pictureOption} ${hint && option === step.answer ? exerciseShared["option--hinted"] : ""}`}
             onClick={() => answer(option)}
           >
-            <span className={styles["picture-icon"]} aria-hidden="true">
+            <span className={pictureExercise.pictureIcon} aria-hidden="true">
               {pictures[option]}
             </span>
-            <small className={styles["picture-label"]}>{option}</small>
+            <small className={pictureExercise.pictureLabel}>{option}</small>
           </Button>
         ))}
       </div>

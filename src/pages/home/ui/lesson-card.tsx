@@ -1,4 +1,4 @@
-import styles from "./lesson-card.module.css";
+import lessonCard from "./lesson-card.module.css";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import type { Lesson } from "#src/entities/lesson";
@@ -15,14 +15,14 @@ export function LessonCard({
 }) {
   return (
     <Link
-      className={styles["lesson-card"]}
+      className={lessonCard.root}
       data-color={lesson.color}
       to="/lesson/$lessonId"
       params={{ lessonId: lesson.id }}
     >
-      <div className={styles["card-top"]}>
-        <span className={styles["card-number"]}>{String(i + 1).padStart(2, "0")}</span>
-        <span className={styles["card-icon"]}>
+      <div className={lessonCard.top}>
+        <span className={lessonCard.number}>{String(i + 1).padStart(2, "0")}</span>
+        <span className={lessonCard.icon}>
           {i === 0
             ? "✳"
             : i === 1
@@ -38,10 +38,10 @@ export function LessonCard({
                       : "●"}
         </span>
       </div>
-      <span className={styles["card-tag"]}>{lesson.tag}</span>
-      <h3 className={styles["card-title"]}>{lesson.title}</h3>
-      <p className={styles["card-description"]}>{lesson.description}</p>
-      <div className={styles["card-bottom"]}>
+      <span className={lessonCard.tag}>{lesson.tag}</span>
+      <h3 className={lessonCard.title}>{lesson.title}</h3>
+      <p className={lessonCard.description}>{lesson.description}</p>
+      <div className={lessonCard.bottom}>
         <span>
           {progress[lesson.id]?.completed
             ? "Завершено ✓"
@@ -49,7 +49,7 @@ export function LessonCard({
               ? `Продолжить · ${progress[lesson.id].index + 1} из ${lesson.steps.length}`
               : `${lesson.steps.length} заданий`}
         </span>
-        <span className={styles["card-arrow"]}>
+        <span className={lessonCard.arrow}>
           <ArrowRight size={19} />
         </span>
       </div>

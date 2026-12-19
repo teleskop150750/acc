@@ -1,5 +1,5 @@
-import shared from "./exercise-shared.module.css";
-import styles from "./choice-exercise.module.css";
+import exerciseShared from "./exercise-shared.module.css";
+import choiceExercise from "./choice-exercise.module.css";
 import type { Step } from "#src/entities/lesson";
 import { Button } from "@ui-sdk/react/button";
 import { play } from "#src/shared/lib/audio";
@@ -16,21 +16,21 @@ export function ChoiceExercise({
 }) {
   return (
     <>
-      <div className={styles["sentence"]}>
+      <div className={choiceExercise.sentence}>
         <span>{step.display}</span>
         <Button
-          className={styles["icon-sound"]}
+          className={choiceExercise.iconSound}
           onClick={() => play(step.display)}
           aria-label="Прослушать предложение"
         >
           <Volume2 size={23} />
         </Button>
       </div>
-      <div className={shared["options"]}>
+      <div className={exerciseShared.options}>
         {step.options?.map((option) => (
           <Button
             key={option}
-            className={`${shared.option} ${hint && option === step.answer ? shared.hinted : ""}`}
+            className={`${exerciseShared.option} ${hint && option === step.answer ? exerciseShared["option--hinted"] : ""}`}
             onClick={() => answer(option)}
           >
             {option}

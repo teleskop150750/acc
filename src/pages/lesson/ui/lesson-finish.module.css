@@ -1,5 +1,5 @@
 @layer components {
-  .card {
+  .root {
     text-align: center;
     background: var(--color-surface);
     border: 1px solid;
@@ -60,16 +60,16 @@
     font-weight: 700;
   }
 
-  .primary {
+  .button--primary {
     background: var(--color-primary);
     color: var(--color-surface);
   }
 
-  .primary:hover {
+  .button--primary:hover {
     background: var(--color-primary-hover);
   }
 
-  .secondary {
+  .button--secondary {
     background: var(--color-secondary);
     color: var(--color-secondary-text);
   }

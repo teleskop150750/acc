@@ -1,4 +1,4 @@
-import styles from "./exercise-shared.module.css";
+import exerciseShared from "./exercise-shared.module.css";
 import type { Lesson, Step } from "#src/entities/lesson";
 
 export function SpeakExercise({ step, lesson }: { step: Step; lesson: Lesson }) {
@@ -9,16 +9,16 @@ export function SpeakExercise({ step, lesson }: { step: Step; lesson: Lesson }) 
   }).format(new Date());
   const weekday = new Intl.DateTimeFormat("ru-RU", { weekday: "long" }).format(new Date());
   return (
-    <div className={styles["word-panel"]}>
-      <span className={styles["word-caption"]}>СКАЖИТЕ ВСЛУХ</span>
-      <div className={styles["big-word"]}>
+    <div className={exerciseShared.wordPanel}>
+      <span className={exerciseShared.wordCaption}>СКАЖИТЕ ВСЛУХ</span>
+      <div className={exerciseShared.bigWord}>
         {lesson.id === "today" && step.display === "Сегодня"
           ? date
           : lesson.id === "today" && step.display === "День недели"
             ? weekday
             : step.display}
       </div>
-      <p className={styles["panel-note"]}>Можно повторить столько раз, сколько нужно.</p>
+      <p className={exerciseShared.panelNote}>Можно повторить столько раз, сколько нужно.</p>
     </div>
   );
 }

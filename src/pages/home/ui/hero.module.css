@@ -1,12 +1,12 @@
 @layer components {
-  .hero {
+  .root {
     display: flex;
     align-items: center;
     min-height: 390px;
     padding: 45px 0 42px;
   }
 
-  .hero-copy {
+  .copy {
     flex: 1;
   }
 
@@ -20,14 +20,14 @@
     color: var(--color-palette-678474);
   }
 
-  .eyebrow-dot {
+  .eyebrowDot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
     background: var(--color-palette-c6966d);
   }
 
-  .hero-title {
+  .title {
     font-family: var(--font-heading);
     letter-spacing: -1.8px;
     font-weight: 500;
@@ -36,12 +36,12 @@
     margin: 23px 0 15px;
   }
 
-  .hero-emphasis {
+  .emphasis {
     color: var(--color-palette-668976);
     font-weight: 500;
   }
 
-  .hero-description {
+  .description {
     max-width: 510px;
     font-size: 17px;
     line-height: 1.7;
@@ -49,7 +49,7 @@
     margin: 0;
   }
 
-  .hero-link {
+  .link {
     display: inline-flex;
     align-items: center;
     gap: 15px;
@@ -60,13 +60,13 @@
     padding-bottom: 7px;
   }
 
-  .hero-art {
+  .art {
     width: 37%;
     display: grid;
     place-items: center;
   }
 
-  .art-circle {
+  .artCircle {
     position: relative;
     width: 240px;
     height: 240px;
@@ -76,7 +76,7 @@
     place-items: center;
   }
 
-  .art-circle::before {
+  .artCircle::before {
     content: "";
     position: absolute;
     border: 1px solid var(--color-palette-d5e0d4);
@@ -84,7 +84,7 @@
     inset: 20px;
   }
 
-  .art-circle::after {
+  .artCircle::after {
     content: "";
     position: absolute;
     border: 1px solid var(--color-palette-d5e0d4);
@@ -93,7 +93,7 @@
     border-color: var(--color-palette-e9eee7);
   }
 
-  .art-card {
+  .artCard {
     z-index: 1;
     background: var(--color-palette-fffdfa);
     width: 147px;
@@ -107,28 +107,28 @@
     gap: 10px;
   }
 
-  .art-sun {
+  .artSun {
     font-size: 28px;
     color: var(--color-palette-d9a171);
   }
 
-  .art-word {
+  .artWord {
     font-family: var(--font-heading);
     font-size: 28px;
   }
 
-  .art-lines {
+  .artLines {
     width: 86%;
     height: 5px;
     border-radius: 4px;
     background: var(--color-palette-e8ede7);
   }
 
-  .art-lines.short {
+  .artLines.artLines--short {
     width: 60%;
   }
 
-  .art-heart {
+  .artHeart {
     position: absolute;
     z-index: 2;
     right: 13px;
@@ -143,7 +143,7 @@
     transform: rotate(10deg);
   }
 
-  .art-spark {
+  .artSpark {
     position: absolute;
     right: 13px;
     top: 15px;
@@ -152,57 +152,57 @@
   }
 
   @media (width <= 750px) {
-    .hero {
+    .root {
       min-height: 0;
       padding: 40px 0;
     }
 
-    .hero-title {
+    .title {
       font-size: 35px;
     }
 
-    .hero-art {
+    .art {
       width: 32%;
     }
 
-    .art-circle {
+    .artCircle {
       width: 140px;
       height: 140px;
     }
 
-    .art-card {
+    .artCard {
       width: 90px;
       height: 110px;
       padding: 10px;
       gap: 5px;
     }
 
-    .art-sun {
+    .artSun {
       font-size: 20px;
     }
 
-    .art-word {
+    .artWord {
       font-size: 19px;
     }
 
-    .art-heart {
+    .artHeart {
       width: 37px;
       height: 37px;
       right: 0;
       bottom: 15px;
     }
 
-    .art-heart-icon {
+    .artHeartIcon {
       width: 20px;
     }
   }
 
   @media (width <= 480px) {
-    .hero-art {
+    .art {
       display: none;
     }
 
-    .hero-title {
+    .title {
       font-size: 34px;
     }
   }
