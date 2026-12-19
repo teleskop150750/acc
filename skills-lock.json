@@ -1,5 +1,12 @@
 {
   "skills": {
+    "design-system": {
+      "commit": "c5ba382c024c4ed3a2d1afe72a7a3496067263f8",
+      "computedHash": "c0e9d0ef4ece11ab01c03dd348f6faeef49dd1eaefa517d4a0fd91e493abced9",
+      "skillPath": ".claude/skills/design-system/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
     "feature-sliced-design": {
       "commit": "0707f9e409bffaec0a1e8ae7ed7e629b03b981c0",
       "computedHash": "1e0cac31c1e579545f055b6585ada1a3d75ee5ed91052addc6e9a49ec63d674b",
