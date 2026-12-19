@@ -15,19 +15,19 @@
     align-items: center;
     gap: 10px;
     font-weight: 600;
-    color: var(--color-palette-60796b);
+    color: var(--sage-700);
     font-size: 15px;
   }
 
   .exerciseCategory {
     font-size: 14px;
-    color: var(--color-palette-87968a);
+    color: var(--sage-500);
   }
 
   .closeButton {
-    border: 1px solid var(--color-palette-e3e9e1);
-    background: var(--color-surface);
-    color: var(--color-palette-6b8273);
+    border: 1px solid var(--border-soft);
+    background: var(--surface);
+    color: var(--sage-700);
     border-radius: 50%;
     height: 42px;
     width: 42px;
@@ -40,24 +40,24 @@
     justify-content: space-between;
     font-size: 14px;
     font-weight: 700;
-    color: var(--color-palette-55715f);
+    color: var(--sage-700);
     margin-bottom: 13px;
   }
 
   .progressHint {
-    color: var(--color-palette-9ba99e);
+    color: var(--sage-400);
     font-weight: 400;
   }
 
   .muted {
-    color: var(--color-palette-9ba99e);
+    color: var(--sage-400);
     font-weight: 400;
   }
 
   .progressTrack {
     height: 7px;
     border-radius: 10px;
-    background: var(--color-palette-e4ebe2);
+    background: var(--border-soft);
     margin-bottom: 25px;
     overflow: hidden;
   }
@@ -66,7 +66,7 @@
     height: 100%;
     display: block;
     border-radius: 10px;
-    background: var(--color-palette-82a48b);
+    background: var(--sage-500);
     transition: width 0.2s;
   }
 
@@ -74,7 +74,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    color: var(--color-palette-99a79b);
+    color: var(--sage-400);
     font-size: 13px;
     justify-content: center;
     margin: 25px 0 45px;

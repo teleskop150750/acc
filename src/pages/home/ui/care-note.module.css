@@ -3,8 +3,8 @@
     display: flex;
     gap: 18px;
     align-items: center;
-    background: var(--color-palette-edf3eb);
-    border: 1px solid var(--color-palette-dfeadd);
+    background: var(--sage-100);
+    border: 1px solid var(--sage-200);
     border-radius: 15px;
     padding: 22px 26px;
     margin: 32px 0;
@@ -15,9 +15,9 @@
     height: 48px;
     display: grid;
     place-items: center;
-    background: var(--color-surface);
+    background: var(--surface);
     border-radius: 16px;
-    color: var(--color-palette-83a48d);
+    color: var(--sage-500);
     flex-shrink: 0;
   }
 
@@ -30,7 +30,7 @@
 
   .description {
     font-size: 14px;
-    color: var(--color-palette-75877a);
+    color: var(--sage-500);
     margin: 0;
     line-height: 1.5;
   }

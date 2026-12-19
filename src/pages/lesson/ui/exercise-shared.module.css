@@ -1,6 +1,6 @@
 @layer components {
   .wordPanel {
-    background: var(--color-palette-f3f7f1);
+    background: var(--sage-50);
     border-radius: 15px;
     min-height: 240px;
     display: flex;
@@ -12,7 +12,7 @@
   }
 
   .wordCaption {
-    color: var(--color-palette-94a99a);
+    color: var(--sage-400);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.4px;
@@ -31,9 +31,9 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    border: 1px solid var(--color-palette-cfdfd1);
-    background: var(--color-surface);
-    color: var(--color-palette-416d53);
+    border: 1px solid var(--sage-200);
+    background: var(--surface);
+    color: var(--forest-700);
     border-radius: 10px;
     padding: 13px 20px;
     font-weight: 700;
@@ -41,7 +41,7 @@
   }
 
   .panelNote {
-    color: var(--color-palette-83968a);
+    color: var(--sage-500);
     margin: 0;
     font-size: 15px;
   }
@@ -55,10 +55,10 @@
 
   .option {
     min-height: 74px;
-    border: 1px solid var(--color-palette-dfe8de);
+    border: 1px solid var(--sage-200);
     border-radius: 12px;
-    background: var(--color-surface);
-    color: var(--color-palette-314c3b);
+    background: var(--surface);
+    color: var(--forest-800);
     font-size: 22px;
     padding: 15px;
   }
@@ -69,13 +69,13 @@
   }
 
   .option:hover:not(:disabled) {
-    border-color: var(--color-palette-82a98d);
-    background: var(--color-palette-eef6ed);
+    border-color: var(--sage-500);
+    background: var(--sage-100);
   }
 
   .option.option--hinted {
-    border-color: var(--color-palette-82a98d);
-    background: var(--color-palette-eef6ed);
+    border-color: var(--sage-500);
+    background: var(--sage-100);
   }
 
   @media (width <= 750px) {

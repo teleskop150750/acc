@@ -1,8 +1,8 @@
 @layer components {
   .root {
-    border: 1px solid var(--color-palette-e3e8e0);
-    border-radius: 15px;
-    background: var(--color-surface);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
+    background: var(--card-bg);
     min-height: 235px;
     padding: 21px 23px 17px;
     display: flex;
@@ -14,7 +14,7 @@
 
   .root:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 24px var(--color-palette-294b3910);
+    box-shadow: var(--card-shadow-hover);
   }
 
   .top {
@@ -25,7 +25,7 @@
 
   .number {
     font-size: 12px;
-    color: var(--color-palette-a6b0a7);
+    color: var(--sage-400);
     letter-spacing: 1px;
   }
 
@@ -35,36 +35,36 @@
     width: 43px;
     height: 43px;
     border-radius: 14px;
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 22px;
-    background: var(--color-palette-e8f0e9);
-    color: var(--color-palette-759985);
+    background: var(--illustration-sage-bg);
+    color: var(--illustration-sage-fg);
   }
 
   [data-color="peach"] .icon {
-    background: var(--color-palette-f8eae0);
-    color: var(--color-palette-c68f70);
+    background: var(--illustration-peach-bg);
+    color: var(--illustration-peach-fg);
   }
 
   [data-color="lavender"] .icon {
-    background: var(--color-palette-f0ebf4);
-    color: var(--color-palette-9e8cae);
+    background: var(--illustration-lavender-bg);
+    color: var(--illustration-lavender-fg);
   }
 
   [data-color="blue"] .icon {
-    background: var(--color-palette-e8eff3);
-    color: var(--color-palette-7e9aaa);
+    background: var(--illustration-sky-bg);
+    color: var(--illustration-sky-fg);
     font-size: 17px;
   }
 
   [data-color="butter"] .icon {
-    background: var(--color-palette-f7f0dd);
-    color: var(--color-palette-c2a462);
+    background: var(--illustration-gold-bg);
+    color: var(--illustration-gold-fg);
   }
 
   .tag {
     font-size: 11px;
-    color: var(--color-palette-8da094);
+    color: var(--sage-500);
     margin-top: 12px;
   }
 
@@ -77,7 +77,7 @@
   }
 
   .description {
-    color: var(--color-palette-87948b);
+    color: var(--sage-500);
     font-size: 14px;
     margin: 0;
   }
@@ -88,7 +88,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: var(--color-palette-89998f);
+    color: var(--sage-500);
     font-size: 13px;
   }
 
@@ -96,8 +96,8 @@
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: var(--color-palette-f1f5f0);
-    color: var(--color-palette-527a63);
+    background: var(--sage-50);
+    color: var(--sage-700);
     display: grid;
     place-items: center;
   }

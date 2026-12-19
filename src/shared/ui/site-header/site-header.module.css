@@ -1,8 +1,8 @@
 @layer components {
   .root {
     height: 88px;
-    border-bottom: 1px solid var(--color-palette-e7eae1);
-    background: var(--color-palette-fbfcf8);
+    border-bottom: 1px solid var(--border-muted);
+    background: var(--surface-soft);
   }
 
   .inner {
@@ -27,27 +27,27 @@
   .logoMark {
     width: 37px;
     height: 37px;
-    background: var(--color-palette-325d4b);
-    border-radius: 12px;
+    background: var(--primary);
+    border-radius: var(--radius-md);
     display: grid;
     place-items: center;
-    color: var(--color-surface);
+    color: var(--surface);
   }
 
   .logoDot {
-    color: var(--color-palette-d39a67);
+    color: var(--peach-500);
   }
 
   .note {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: var(--color-palette-77877c);
+    color: var(--sage-500);
     font-size: 14px;
   }
 
   .noteIcon {
-    color: var(--color-palette-c48a63);
+    color: var(--peach-500);
   }
 
   @media (width <= 750px) {

@@ -1,6 +1,6 @@
 @layer components {
   .pictureDescription {
-    color: var(--color-palette-83968a);
+    color: var(--sage-500);
     margin: 0;
     font-size: 15px;
     margin-top: 12px;
@@ -8,7 +8,7 @@
 
   .picturePrompt {
     text-align: center;
-    background: var(--color-palette-f3f7f1);
+    background: var(--sage-50);
     border-radius: 14px;
     padding: 24px;
   }

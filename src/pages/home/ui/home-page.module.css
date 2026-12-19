@@ -3,7 +3,7 @@
     font-size: 11px;
     letter-spacing: 1.6px;
     font-weight: 700;
-    color: var(--color-label);
+    color: var(--muted-foreground);
   }
 
   .sectionTitle {
@@ -27,13 +27,13 @@
 
   .sectionDescription {
     margin: 0;
-    color: var(--color-palette-78867d);
+    color: var(--sage-500);
     font-size: 15px;
   }
 
   .countLabel {
     font-size: 13px;
-    color: var(--color-palette-89968c);
+    color: var(--sage-500);
   }
 
   .lessonGrid {
@@ -43,16 +43,16 @@
   }
 
   .footer {
-    border-top: 1px solid var(--color-palette-e6eae3);
+    border-top: 1px solid var(--border-soft);
     padding-top: 24px;
     padding-bottom: 30px;
     font-size: 13px;
-    color: var(--color-palette-99a59b);
+    color: var(--sage-400);
   }
 
   .footerMark {
     float: right;
-    color: var(--color-palette-c9a17c);
+    color: var(--peach-500);
   }
 
   @media (width <= 750px) {

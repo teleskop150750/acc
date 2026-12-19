@@ -1,10 +1,10 @@
 @layer components {
   .root {
     text-align: center;
-    background: var(--color-surface);
+    background: var(--surface);
     border: 1px solid;
-    border-color: var(--color-border);
-    border-radius: 20px;
+    border-color: var(--border);
+    border-radius: var(--exercise-panel-radius);
     padding: 64px 30px;
   }
 
@@ -15,15 +15,15 @@
     width: 80px;
     height: 80px;
     border-radius: 28px;
-    background: var(--color-accent-soft);
-    color: var(--color-accent-icon);
+    background: var(--accent);
+    color: var(--sage-500);
   }
 
   .overline {
     font-size: 11px;
     letter-spacing: 1.6px;
     font-weight: 700;
-    color: var(--color-label);
+    color: var(--muted-foreground);
   }
 
   .title {
@@ -35,7 +35,7 @@
   }
 
   .description {
-    color: var(--color-text-muted);
+    color: var(--muted-foreground);
     line-height: 1.6;
     max-width: 440px;
     margin: 0 auto;
@@ -49,10 +49,10 @@
   }
 
   .button {
-    min-height: 54px;
-    padding: 0 23px;
+    min-height: var(--button-height);
+    padding: 0 var(--button-padding-x);
     border: 0;
-    border-radius: 10px;
+    border-radius: var(--button-radius);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -61,17 +61,17 @@
   }
 
   .button--primary {
-    background: var(--color-primary);
-    color: var(--color-surface);
+    background: var(--button-primary-bg);
+    color: var(--button-primary-fg);
   }
 
   .button--primary:hover {
-    background: var(--color-primary-hover);
+    background: var(--button-primary-bg-hover);
   }
 
   .button--secondary {
-    background: var(--color-secondary);
-    color: var(--color-secondary-text);
+    background: var(--button-secondary-bg);
+    color: var(--button-secondary-fg);
   }
 
   @media (width <= 480px) {

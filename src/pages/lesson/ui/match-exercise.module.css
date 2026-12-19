@@ -1,16 +1,16 @@
 @layer components {
   .matchInstruction {
     text-align: center;
-    color: var(--color-palette-82958a);
+    color: var(--sage-500);
   }
 
   .numberButton {
     display: block;
     margin: 10px auto 20px;
-    border: 2px solid var(--color-palette-d8e6d9);
+    border: 2px solid var(--sage-200);
     border-radius: 14px;
-    background: var(--color-surface);
-    color: var(--color-palette-315d4c);
+    background: var(--surface);
+    color: var(--forest-800);
     font-size: 45px;
     font-family: var(--font-heading);
     width: 90px;
@@ -18,8 +18,8 @@
   }
 
   .numberButton--selected {
-    background: var(--color-palette-e9f2e8);
-    border-color: var(--color-palette-84a88c);
+    background: var(--sage-100);
+    border-color: var(--sage-500);
   }
 
   .circles {
@@ -33,7 +33,7 @@
   .circleDot {
     height: 17px;
     width: 17px;
-    border: 2px solid var(--color-palette-668b72);
+    border: 2px solid var(--sage-700);
     border-radius: 50%;
   }
 

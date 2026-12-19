@@ -5,6 +5,7 @@ export default {
     {
       files: ["src/app/styles/global.css"],
       rules: {
+        "at-rule-no-unknown": [true, { ignoreAtRules: ["theme"] }],
         "selector-class-pattern": null,
         "no-descending-specificity": null,
         "selector-pseudo-element-colon-notation": null,

@@ -1,13 +1,89 @@
 @import "@ui-sdk/core/layer.css";
-@import "./tokens.css";
 @import "tailwindcss";
 @import "@ui-sdk/core/web.css" layer(components);
+@import "./tokens.css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
+  --color-border: var(--border);
+  --color-border-muted: var(--border-muted);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+  --color-forest-950: var(--forest-950);
+  --color-forest-800: var(--forest-800);
+  --color-forest-700: var(--forest-700);
+  --color-sage-700: var(--sage-700);
+  --color-sage-500: var(--sage-500);
+  --color-sage-400: var(--sage-400);
+  --color-sage-300: var(--sage-300);
+  --color-sage-200: var(--sage-200);
+  --color-sage-100: var(--sage-100);
+  --color-sage-50: var(--sage-50);
+  --color-peach-700: var(--peach-700);
+  --color-peach-600: var(--peach-600);
+  --color-peach-500: var(--peach-500);
+  --color-peach-100: var(--peach-100);
+  --color-peach-50: var(--peach-50);
+  --color-lavender-500: var(--lavender-500);
+  --color-lavender-50: var(--lavender-50);
+  --color-sky-500: var(--sky-500);
+  --color-sky-50: var(--sky-50);
+  --color-gold-500: var(--gold-500);
+  --color-gold-50: var(--gold-50);
+  --color-illustration-sage-bg: var(--illustration-sage-bg);
+  --color-illustration-sage-fg: var(--illustration-sage-fg);
+  --color-illustration-peach-bg: var(--illustration-peach-bg);
+  --color-illustration-peach-fg: var(--illustration-peach-fg);
+  --color-illustration-lavender-bg: var(--illustration-lavender-bg);
+  --color-illustration-lavender-fg: var(--illustration-lavender-fg);
+  --color-illustration-sky-bg: var(--illustration-sky-bg);
+  --color-illustration-sky-fg: var(--illustration-sky-fg);
+  --color-illustration-gold-bg: var(--illustration-gold-bg);
+  --color-illustration-gold-fg: var(--illustration-gold-fg);
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-heading);
+  --spacing-ui-1: var(--space-1);
+  --spacing-ui-2: var(--space-2);
+  --spacing-ui-3: var(--space-3);
+  --spacing-ui-4: var(--space-4);
+  --spacing-ui-5: var(--space-5);
+  --spacing-ui-6: var(--space-6);
+  --spacing-ui-8: var(--space-8);
+  --text-caption: var(--type-caption);
+  --text-label: var(--type-label);
+  --text-body-sm: var(--type-body-sm);
+  --text-body: var(--type-body);
+  --text-title: var(--type-title);
+  --text-heading: var(--type-heading);
+  --text-display: var(--type-display);
+  --radius-control: var(--radius-sm);
+  --radius-card: var(--card-radius);
+  --radius-panel: var(--radius-lg);
+  --shadow-card: var(--elevation-card);
+  --shadow-panel: var(--elevation-panel);
+  --shadow-hero: var(--elevation-hero);
+}
+
 @layer components {
   :root {
     font-family: var(--font-body);
-    color: var(--color-text);
-    background: var(--color-background);
+    color: var(--foreground);
+    background: var(--background);
     font-synthesis: none;
+    font-size-adjust: from-font;
   }
   * {
     box-sizing: border-box;
@@ -28,7 +104,7 @@
   }
   button:focus-visible,
   a:focus-visible {
-    outline: 3px solid var(--color-focus);
+    outline: 3px solid var(--ring);
     outline-offset: 3px;
   }
 }

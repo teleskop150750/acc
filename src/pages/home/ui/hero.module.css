@@ -17,14 +17,14 @@
     display: flex;
     align-items: center;
     gap: 9px;
-    color: var(--color-palette-678474);
+    color: var(--sage-700);
   }
 
   .eyebrowDot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--color-palette-c6966d);
+    background: var(--peach-500);
   }
 
   .title {
@@ -37,7 +37,7 @@
   }
 
   .emphasis {
-    color: var(--color-palette-668976);
+    color: var(--sage-700);
     font-weight: 500;
   }
 
@@ -45,7 +45,7 @@
     max-width: 510px;
     font-size: 17px;
     line-height: 1.7;
-    color: var(--color-palette-718077);
+    color: var(--sage-700);
     margin: 0;
   }
 
@@ -54,9 +54,9 @@
     align-items: center;
     gap: 15px;
     margin-top: 27px;
-    color: var(--color-palette-315d4c);
+    color: var(--forest-800);
     font-weight: 700;
-    border-bottom: 1px solid var(--color-palette-aec1b4);
+    border-bottom: 1px solid var(--sage-300);
     padding-bottom: 7px;
   }
 
@@ -71,7 +71,7 @@
     width: 240px;
     height: 240px;
     border-radius: 50%;
-    background: var(--color-palette-e8eee5);
+    background: var(--sage-100);
     display: grid;
     place-items: center;
   }
@@ -79,7 +79,7 @@
   .artCircle::before {
     content: "";
     position: absolute;
-    border: 1px solid var(--color-palette-d5e0d4);
+    border: 1px solid var(--sage-200);
     border-radius: 50%;
     inset: 20px;
   }
@@ -87,19 +87,19 @@
   .artCircle::after {
     content: "";
     position: absolute;
-    border: 1px solid var(--color-palette-d5e0d4);
+    border: 1px solid var(--sage-200);
     border-radius: 50%;
     inset: -14px;
-    border-color: var(--color-palette-e9eee7);
+    border-color: var(--sage-100);
   }
 
   .artCard {
     z-index: 1;
-    background: var(--color-palette-fffdfa);
+    background: var(--surface-soft);
     width: 147px;
     height: 174px;
     border-radius: 12px;
-    box-shadow: 0 15px 35px var(--color-palette-566f5a20);
+    box-shadow: var(--shadow-hero);
     transform: rotate(-7deg);
     padding: 21px;
     display: flex;
@@ -109,7 +109,7 @@
 
   .artSun {
     font-size: 28px;
-    color: var(--color-palette-d9a171);
+    color: var(--peach-500);
   }
 
   .artWord {
@@ -121,7 +121,7 @@
     width: 86%;
     height: 5px;
     border-radius: 4px;
-    background: var(--color-palette-e8ede7);
+    background: var(--sage-100);
   }
 
   .artLines.artLines--short {
@@ -138,8 +138,8 @@
     width: 54px;
     height: 54px;
     border-radius: 18px;
-    background: var(--color-palette-f2ded0);
-    color: var(--color-palette-c78763);
+    background: var(--peach-100);
+    color: var(--peach-600);
     transform: rotate(10deg);
   }
 
@@ -148,7 +148,7 @@
     right: 13px;
     top: 15px;
     font-size: 32px;
-    color: var(--color-palette-d8aa7b);
+    color: var(--peach-500);
   }
 
   @media (width <= 750px) {
